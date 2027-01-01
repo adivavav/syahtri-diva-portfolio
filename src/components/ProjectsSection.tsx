@@ -102,8 +102,18 @@ export default function ProjectsSection({
     null
   );
   const [mobileReelIndex, setMobileReelIndex] = useState(0);
+  const [viewportMode, setViewportMode] = useState<"unknown" | "mobile" | "desktop">("unknown");
   const mobileReelRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  // Gate heavy WebGL canvases by real viewport so mobile never mounts desktop 3D and vice versa
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setViewportMode(mq.matches ? "desktop" : "mobile");
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const mobileReelProjects = [
     projects.find((p) => p.id === "cafe-kuva"),
@@ -240,7 +250,9 @@ export default function ProjectsSection({
           </p>
         </div>
 
-        <RetroComputer3D activeLabel={selectedProject.title} />
+        {viewportMode === "desktop" ? (
+          <RetroComputer3D activeLabel={selectedProject.title} />
+        ) : null}
       </div>
       ) : (
         <div className="flex flex-col items-center text-center">
@@ -329,18 +341,20 @@ export default function ProjectsSection({
               </div>
             </div>
 
-            {/* Center Borderless HD Rotating 3D Device (persistent WebGL + HD image, zero scroll lag) */}
+            {/* Center Borderless HD Rotating 3D Device (mounted ONLY on mobile viewports!) */}
             <div className="my-auto flex w-full items-center justify-center">
-              <MobileStage3D
-                deviceType={
-                  activeMobileProject.category === "android" ? "phone" : "monitor"
-                }
-                title={activeMobileProject.title}
-                posterSrc={
-                  activeMobileProject.demoPoster ??
-                  activeMobileProject.image?.src
-                }
-              />
+              {viewportMode === "mobile" ? (
+                <MobileStage3D
+                  deviceType={
+                    activeMobileProject.category === "android" ? "phone" : "monitor"
+                  }
+                  title={activeMobileProject.title}
+                  posterSrc={
+                    activeMobileProject.demoPoster ??
+                    activeMobileProject.image?.src
+                  }
+                />
+              ) : null}
             </div>
 
             {/* Bottom Sticky Chapter Progress Bar */}
@@ -443,14 +457,16 @@ export default function ProjectsSection({
           })}
         </div>
 
-        {/* Dark Charcoal Showcase Stage with Dual-Device Auto-Scrolling Demo */}
+        {/* Dark Charcoal Showcase Stage with Dual-Device Auto-Scrolling Demo (mounted ONLY on desktop!) */}
         <article className="flex flex-col justify-between overflow-hidden rounded-2xl bg-[#333333] p-4 text-white shadow-[0_22px_48px_-26px_rgba(24,27,32,0.55)] sm:p-5">
-          <ProjectDemoStage
-            key={selectedProject.id}
-            project={selectedProject}
-            lang={lang}
-            onExpand={() => setLightboxProject(selectedProject)}
-          />
+          {viewportMode === "desktop" ? (
+            <ProjectDemoStage
+              key={selectedProject.id}
+              project={selectedProject}
+              lang={lang}
+              onExpand={() => setLightboxProject(selectedProject)}
+            />
+          ) : null}
 
           <div className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>

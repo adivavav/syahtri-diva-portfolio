@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Lanyard from "./react-bits/Lanyard";
 
 const frontImage = "/images/lanyard-front.webp";
 const backImage = "/images/lanyard-back.webp";
@@ -69,19 +68,7 @@ export default function FormalLanyard({ en = false }: FormalLanyardProps) {
   const dragged = useRef(false);
   const recoil = useRef(0);
   const pose = useRef({ x: 0, y: 0, bend: 0 });
-  const [motion, setMotion] = useState(false);
   const [flipped, setFlipped] = useState(false);
-
-  // Mount 3D lanyard immediately on desktop hydration with zero artificial delay
-  useEffect(() => {
-    const query = window.matchMedia(
-      "(min-width: 801px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
-    );
-    const update = () => setMotion(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
 
   useEffect(() => {
     const element = stage.current;
@@ -261,24 +248,6 @@ export default function FormalLanyard({ en = false }: FormalLanyardProps) {
           draggable={false}
         />
       </button>
-
-      {motion ? (
-        <Lanyard
-          frontImage={frontImage}
-          backImage={backImage}
-          cardColor="#e8edf5"
-          strapColor="#333333"
-          metal="silver"
-          finish="glossy"
-          size={0.54}
-          strapLength={0.62}
-          strapWidth={0.58}
-          elasticity={0.72}
-          damping={0.4}
-          breeze={0.04}
-          intro={false}
-        />
-      ) : null}
     </div>
   );
 }
