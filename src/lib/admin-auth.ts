@@ -24,13 +24,17 @@ export function isAdminConfigured(): boolean {
   const user = process.env.ADMIN_USERNAME?.trim() ?? "";
   const hash = process.env.ADMIN_PASSWORD_HASH?.trim() ?? "";
   const secret = process.env.ADMIN_SESSION_SECRET?.trim() ?? "";
-  return user.length >= 3 && hash.startsWith("scrypt$") && secret.length >= 32;
+  return (
+    user.length >= 3 &&
+    (hash.startsWith("scrypt:") || hash.startsWith("scrypt$")) &&
+    secret.length >= 32
+  );
 }
 
 export function hashPasswordScrypt(password: string): string {
   const salt = crypto.randomBytes(16).toString("hex");
   const derived = crypto.scryptSync(password, salt, 64).toString("hex");
-  return `scrypt$${salt}$${derived}`;
+  return `scrypt:${salt}:${derived}`;
 }
 
 function timingSafeStringEqual(a: string, b: string): boolean {
@@ -40,7 +44,8 @@ function timingSafeStringEqual(a: string, b: string): boolean {
 }
 
 export function verifyPasswordScrypt(password: string, storedHash: string): boolean {
-  const parts = storedHash.split("$");
+  const sep = storedHash.startsWith("scrypt:") ? ":" : "$";
+  const parts = storedHash.split(sep);
   if (parts.length !== 3 || parts[0] !== "scrypt") {
     return false;
   }
@@ -126,11 +131,15 @@ export async function getAdminSession(): Promise<AdminSessionPayload | null> {
   return verifySessionToken(raw);
 }
 
-export function getSessionCookieOptions() {
+export function getSessionCookieOptions(request?: Request) {
+  const isHttps = request
+    ? request.url.startsWith("https://") ||
+      request.headers.get("x-forwarded-proto") === "https"
+    : process.env.NODE_ENV === "production";
   return {
     httpOnly: true,
     sameSite: "lax" as const,
-    secure: process.env.NODE_ENV === "production",
+    secure: isHttps,
     path: "/",
     maxAge: SESSION_TTL_SECONDS,
   };

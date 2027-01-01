@@ -22,7 +22,7 @@ try {
 
   const salt = crypto.randomBytes(16).toString("hex");
   const derived = crypto.scryptSync(password, salt, 64).toString("hex");
-  const passwordHash = `scrypt$${salt}$${derived}`;
+  const passwordHash = `scrypt:${salt}:${derived}`;
   const sessionSecret = crypto.randomBytes(32).toString("hex");
 
   const envPath = path.join(process.cwd(), ".env.local");

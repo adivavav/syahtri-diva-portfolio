@@ -81,6 +81,10 @@ export async function POST(request: Request) {
     authenticated: true,
     username,
   });
-  response.cookies.set(SESSION_COOKIE_NAME, token, getSessionCookieOptions());
+  response.cookies.set(
+    SESSION_COOKIE_NAME,
+    token,
+    getSessionCookieOptions(request)
+  );
   return response;
 }
