@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { CompetencyTile, Lang } from "@/data/portfolio";
-import { portfolioData } from "@/data/portfolio";
+import type { ProjectCaseStudy } from "@/data/caseStudies";
+import type { CompetencyTile, Lang, PortfolioData } from "@/data/portfolio";
 import Bell3D from "./Bell3D";
 import CertificatesSection from "./CertificatesSection";
 import ContactFooter from "./ContactFooter";
@@ -12,7 +12,8 @@ import SelectionHeading from "./SelectionHeading";
 import SoftwareCarousel from "./SoftwareCarousel";
 
 interface PortfolioAppProps {
-  data: typeof portfolioData;
+  data: PortfolioData;
+  caseStudies?: Record<string, ProjectCaseStudy>;
 }
 
 function CompetencyIcon({ icon }: { icon: CompetencyTile["icon"] }) {
@@ -75,7 +76,7 @@ const tileMutedMap: Record<CompetencyTile["variant"], string> = {
   slate: "text-[#333333]/85",
 };
 
-export default function PortfolioApp({ data }: PortfolioAppProps) {
+export default function PortfolioApp({ data, caseStudies }: PortfolioAppProps) {
   const [lang, setLang] = useState<Lang>("id");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -495,6 +496,7 @@ export default function PortfolioApp({ data }: PortfolioAppProps) {
             ) : (
               <ProjectsSection
                 projects={data.projects}
+                caseStudies={caseStudies}
                 lang={lang}
                 mobileCatalogOnly
               />
@@ -875,6 +877,7 @@ export default function PortfolioApp({ data }: PortfolioAppProps) {
         {/* Projects showcase below Certificates: compact rotating 3D on mobile, full stage + archive on desktop */}
         <ProjectsSection
           projects={data.projects}
+          caseStudies={caseStudies}
           lang={lang}
           mobileArchiveOpen={mobileProjectsExpanded}
           onToggleMobileArchive={() =>

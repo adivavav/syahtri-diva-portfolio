@@ -101,6 +101,34 @@ export interface ContactChannel {
   summary: LocalizedText;
 }
 
+export interface PortfolioData {
+  profile: {
+    name: string;
+    location: string;
+    role: LocalizedText;
+    major: LocalizedText;
+    gpa: {
+      value: string;
+      max: string;
+      percent: number;
+    };
+    portrait: {
+      src: string;
+      width: number;
+      height: number;
+      alt: LocalizedText;
+    };
+    bio: LocalizedText;
+    bioExtra: LocalizedText;
+  };
+  competencies: CompetencyTile[];
+  education: EducationItem[];
+  software: SoftwareItem[];
+  projects: ProjectItem[];
+  certificates: CertificateItem[];
+  contacts: ContactChannel[];
+}
+
 export const portfolioData = {
   profile: {
     name: "Syahtri Diva",

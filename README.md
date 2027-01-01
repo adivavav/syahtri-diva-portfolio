@@ -29,3 +29,14 @@ npm run typecheck
 npm run build
 npm run start
 ```
+
+## Admin Dashboard (`/admin`)
+
+1. Generate your private hashed admin credentials locally (never committed to Git):
+
+```bash
+npm run admin:setup
+```
+
+2. Copy the printed `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, and `ADMIN_SESSION_SECRET` into **Vercel -> Settings -> Environment Variables**.
+3. Locally, edits and uploaded images are stored in `.portfolio-data/portfolio.sqlite` (gitignored). For persistent writes in Vercel production, add `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` to Vercel Environment Variables.

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import type { ProjectCaseStudy } from "@/data/caseStudies";
 import type { Lang, ProjectGroupId, ProjectItem } from "@/data/portfolio";
 import { safeExternalUrl } from "@/lib/security";
 import CaseStudyModal from "./CaseStudyModal";
@@ -76,6 +77,7 @@ const GROUP_LABEL_MAP: Record<ProjectGroupId, { id: string; en: string }> = {
 
 interface ProjectsSectionProps {
   projects: ProjectItem[];
+  caseStudies?: Record<string, ProjectCaseStudy>;
   lang: Lang;
   mobileArchiveOpen?: boolean;
   onToggleMobileArchive?: () => void;
@@ -84,6 +86,7 @@ interface ProjectsSectionProps {
 
 export default function ProjectsSection({
   projects,
+  caseStudies,
   lang,
   mobileArchiveOpen = false,
   onToggleMobileArchive,
@@ -976,9 +979,10 @@ export default function ProjectsSection({
           </div>
         </div>
       ) : null}
-      {/* Structured Case Study Modal for all 9 projects */}
+      {/* Structured Case Study Modal for all projects */}
       <CaseStudyModal
         project={caseStudyProject}
+        caseStudies={caseStudies}
         lang={lang}
         onClose={() => setCaseStudyProject(null)}
         onOpenDemo={(project) => setLightboxProject(project)}

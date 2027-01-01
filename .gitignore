@@ -13,10 +13,11 @@ yarn-debug.log*
 pnpm-debug.log*
 *.log
 
-# Local environment secrets
+# Local environment secrets & local SQLite data
 .env
 .env.*
 !.env.example
+/.portfolio-data/
 
 # TypeScript & OS artifacts
 *.tsbuildinfo

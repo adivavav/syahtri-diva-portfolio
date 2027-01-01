@@ -2,11 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import type { Lang, ProjectItem } from "@/data/portfolio";
-import { projectCaseStudies } from "@/data/caseStudies";
+import { projectCaseStudies, type ProjectCaseStudy } from "@/data/caseStudies";
 import { safeExternalUrl } from "@/lib/security";
 
 interface CaseStudyModalProps {
   project: ProjectItem | null;
+  caseStudies?: Record<string, ProjectCaseStudy>;
   lang: Lang;
   onClose: () => void;
   onOpenDemo?: (project: ProjectItem) => void;
@@ -14,6 +15,7 @@ interface CaseStudyModalProps {
 
 export default function CaseStudyModal({
   project,
+  caseStudies,
   lang,
   onClose,
   onOpenDemo,
@@ -43,7 +45,7 @@ export default function CaseStudyModal({
 
   if (!project) return null;
 
-  const study = projectCaseStudies[project.id];
+  const study = (caseStudies ?? projectCaseStudies)[project.id];
   if (!study) return null;
 
   const githubHref = safeExternalUrl(project.url);
