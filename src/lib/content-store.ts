@@ -118,6 +118,7 @@ type SqliteDb = {
 
 let sqliteInstance: SqliteDb | null = null;
 async function getLocalSqlite(): Promise<SqliteDb | null> {
+  if (process.env.VERCEL) return null;
   if (sqliteInstance) return sqliteInstance;
   try {
     const dataDir = path.join(process.cwd(), ".portfolio-data");

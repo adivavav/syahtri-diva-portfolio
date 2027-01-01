@@ -24,9 +24,18 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://adivasht.me"),
   title: "Syahtri Diva | Full-Stack Web Developer",
   description:
     "Portofolio Syahtri Diva, mahasiswa S1 Sistem Informasi Universitas Amikom Yogyakarta dengan fokus pengembangan web full stack, pengolahan data, dan desain UI/UX.",
+  openGraph: {
+    title: "Syahtri Diva | Full-Stack Web Developer",
+    description:
+      "Portofolio Syahtri Diva, mahasiswa S1 Sistem Informasi Universitas Amikom Yogyakarta dengan fokus pengembangan web full stack, pengolahan data, dan desain UI/UX.",
+    url: "https://adivasht.me",
+    siteName: "Syahtri Diva",
+    type: "website",
+  },
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
