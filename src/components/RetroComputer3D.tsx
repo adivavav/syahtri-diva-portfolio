@@ -310,10 +310,12 @@ export default function RetroComputer3D({ activeLabel }: RetroComputer3DProps) {
     const hemiLight = new THREE.HemisphereLight(0xfffaf2, 0x5c6b86, 0.9);
     const ambient = new THREE.AmbientLight(0xdce4f4, 0.22);
 
+    const isMobileInit = window.innerWidth < 768;
+    const shadowSize = isMobileInit ? 512 : 1024;
     const keyLight = new THREE.DirectionalLight(0xfff6eb, 2.35);
     keyLight.position.set(4.5, 6.2, 5.2);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.mapSize.set(shadowSize, shadowSize);
     keyLight.shadow.camera.near = 1;
     keyLight.shadow.camera.far = 18;
     keyLight.shadow.camera.left = -3.2;
@@ -579,7 +581,8 @@ export default function RetroComputer3D({ activeLabel }: RetroComputer3DProps) {
       const h = Math.max(1, container.clientHeight);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const maxDpr = window.innerWidth < 768 ? 1.5 : 2;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
       renderer.setSize(w, h, false);
     };
     resize();
@@ -612,7 +615,7 @@ export default function RetroComputer3D({ activeLabel }: RetroComputer3DProps) {
 
     let raf = 0;
     let alive = true;
-    let inView = true;
+    let inView = false;
     let lastDraw = 0;
 
     const cur = { y: target.y, x: target.x, lift: target.lift };
@@ -655,15 +658,18 @@ export default function RetroComputer3D({ activeLabel }: RetroComputer3DProps) {
       }
     };
 
-    const io = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      if (inView) {
-        startLoop();
-      } else if (raf) {
-        cancelAnimationFrame(raf);
-        raf = 0;
-      }
-    });
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView) {
+          startLoop();
+        } else if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      },
+      { rootMargin: "160px 0px" }
+    );
     io.observe(container);
 
     const onVisibility = () => {
@@ -696,7 +702,7 @@ export default function RetroComputer3D({ activeLabel }: RetroComputer3DProps) {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="relative mx-auto h-[300px] w-full max-w-[380px] sm:h-[330px]"
+      className="relative mx-auto h-[240px] w-full max-w-[300px] sm:h-[310px] sm:max-w-[360px] md:h-[330px] md:max-w-[380px]"
     >
       {!webglReady ? (
         <div className="flex h-full w-full items-center justify-center">

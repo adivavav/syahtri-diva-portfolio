@@ -250,9 +250,7 @@ export default function ProjectsSection({
           </p>
         </div>
 
-        {viewportMode === "desktop" ? (
-          <RetroComputer3D activeLabel={selectedProject.title} />
-        ) : null}
+        <RetroComputer3D activeLabel={selectedProject.title} />
       </div>
       ) : (
         <div className="flex flex-col items-center text-center">
