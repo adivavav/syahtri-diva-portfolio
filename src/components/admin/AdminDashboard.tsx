@@ -5,6 +5,7 @@ import type { ProjectCaseStudy } from "@/data/caseStudies";
 import type {
   CertificateItem,
   EducationItem,
+  ExperienceItem,
   ProjectGroupId,
   ProjectItem,
   SoftwareLogoId,
@@ -21,6 +22,7 @@ type AdminSection =
   | "ringkasan"
   | "profil"
   | "pendidikan"
+  | "pengalaman"
   | "software"
   | "sertifikat"
   | "proyek"
@@ -36,6 +38,7 @@ const NAV_ITEMS: { id: AdminSection; label: string }[] = [
   { id: "ringkasan", label: "Ringkasan" },
   { id: "profil", label: "Profil & IPK" },
   { id: "pendidikan", label: "Pendidikan" },
+  { id: "pengalaman", label: "Pengalaman" },
   { id: "software", label: "Software Skills" },
   { id: "sertifikat", label: "Sertifikat" },
   { id: "proyek", label: "Proyek & Studi Kasus" },
@@ -841,6 +844,180 @@ export default function AdminDashboard({
                         }))
                       }
                       placeholder="Program / GPA (EN)"
+                      className="rounded-xl border border-black/12 bg-white px-3 py-2 text-sm text-[#333333]"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : null}
+
+          {/* 3B. PENGALAMAN */}
+          {activeTab === "pengalaman" ? (
+            <div className="space-y-4">
+              <button
+                type="button"
+                onClick={() => {
+                  const newItem: ExperienceItem = {
+                    id: `exp-${Date.now()}`,
+                    period: { id: "Sep 2026 - Sekarang", en: "Sep 2026 - Present" },
+                    role: { id: "Peran Baru", en: "New Role" },
+                    organization: "Instansi / Universitas",
+                    summary: { id: "", en: "" },
+                  };
+                  updatePortfolio((p) => ({
+                    ...p,
+                    experiences: [newItem, ...(p.experiences ?? [])],
+                  }));
+                }}
+                className="inline-flex min-h-[44px] items-center rounded-xl bg-[#364C84] px-4 text-xs font-bold text-[#FFFDF5] hover:bg-[#283A68]"
+              >
+                + Tambah Pengalaman
+              </button>
+
+              {(portfolio.experiences ?? []).map((exp, idx) => (
+                <div key={exp.id} className="glass-card space-y-3 rounded-2xl p-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-[#364C84]">
+                      Pengalaman #{idx + 1}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updatePortfolio((p) => ({
+                          ...p,
+                          experiences: (p.experiences ?? []).filter((_, i) => i !== idx),
+                        }))
+                      }
+                      className="rounded-lg px-2.5 py-1 text-xs font-semibold text-red-700 hover:bg-red-50"
+                    >
+                      Hapus
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <input
+                      type="text"
+                      value={exp.organization}
+                      onChange={(e) =>
+                        updatePortfolio((p) => ({
+                          ...p,
+                          experiences: (p.experiences ?? []).map((item, i) =>
+                            i === idx
+                              ? { ...item, organization: e.target.value }
+                              : item
+                          ),
+                        }))
+                      }
+                      placeholder="Instansi / Organisasi"
+                      className="rounded-xl border border-black/12 bg-white px-3 py-2 text-sm text-[#333333] sm:col-span-2"
+                    />
+                    <input
+                      type="text"
+                      value={exp.role.id}
+                      onChange={(e) =>
+                        updatePortfolio((p) => ({
+                          ...p,
+                          experiences: (p.experiences ?? []).map((item, i) =>
+                            i === idx
+                              ? { ...item, role: { ...item.role, id: e.target.value } }
+                              : item
+                          ),
+                        }))
+                      }
+                      placeholder="Peran / Jabatan (ID)"
+                      className="rounded-xl border border-black/12 bg-white px-3 py-2 text-sm text-[#333333]"
+                    />
+                    <input
+                      type="text"
+                      value={exp.role.en}
+                      onChange={(e) =>
+                        updatePortfolio((p) => ({
+                          ...p,
+                          experiences: (p.experiences ?? []).map((item, i) =>
+                            i === idx
+                              ? { ...item, role: { ...item.role, en: e.target.value } }
+                              : item
+                          ),
+                        }))
+                      }
+                      placeholder="Role / Title (EN)"
+                      className="rounded-xl border border-black/12 bg-white px-3 py-2 text-sm text-[#333333]"
+                    />
+                    <input
+                      type="text"
+                      value={exp.period.id}
+                      onChange={(e) =>
+                        updatePortfolio((p) => ({
+                          ...p,
+                          experiences: (p.experiences ?? []).map((item, i) =>
+                            i === idx
+                              ? {
+                                  ...item,
+                                  period: { ...item.period, id: e.target.value },
+                                }
+                              : item
+                          ),
+                        }))
+                      }
+                      placeholder="Periode (ID)"
+                      className="rounded-xl border border-black/12 bg-white px-3 py-2 text-sm text-[#333333]"
+                    />
+                    <input
+                      type="text"
+                      value={exp.period.en}
+                      onChange={(e) =>
+                        updatePortfolio((p) => ({
+                          ...p,
+                          experiences: (p.experiences ?? []).map((item, i) =>
+                            i === idx
+                              ? {
+                                  ...item,
+                                  period: { ...item.period, en: e.target.value },
+                                }
+                              : item
+                          ),
+                        }))
+                      }
+                      placeholder="Period (EN)"
+                      className="rounded-xl border border-black/12 bg-white px-3 py-2 text-sm text-[#333333]"
+                    />
+                    <textarea
+                      rows={3}
+                      value={exp.summary.id}
+                      onChange={(e) =>
+                        updatePortfolio((p) => ({
+                          ...p,
+                          experiences: (p.experiences ?? []).map((item, i) =>
+                            i === idx
+                              ? {
+                                  ...item,
+                                  summary: { ...item.summary, id: e.target.value },
+                                }
+                              : item
+                          ),
+                        }))
+                      }
+                      placeholder="Ringkasan tugas (ID)"
+                      className="rounded-xl border border-black/12 bg-white px-3 py-2 text-sm text-[#333333]"
+                    />
+                    <textarea
+                      rows={3}
+                      value={exp.summary.en}
+                      onChange={(e) =>
+                        updatePortfolio((p) => ({
+                          ...p,
+                          experiences: (p.experiences ?? []).map((item, i) =>
+                            i === idx
+                              ? {
+                                  ...item,
+                                  summary: { ...item.summary, en: e.target.value },
+                                }
+                              : item
+                          ),
+                        }))
+                      }
+                      placeholder="Role summary (EN)"
                       className="rounded-xl border border-black/12 bg-white px-3 py-2 text-sm text-[#333333]"
                     />
                   </div>

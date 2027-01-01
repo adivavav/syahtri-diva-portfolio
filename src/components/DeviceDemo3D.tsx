@@ -432,10 +432,12 @@ export default function DeviceDemo3D({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const playingRef = useRef(playing);
   const videoRefs = useRef<HTMLVideoElement[]>([]);
+  const syncPlaybackRef = useRef<(() => void) | null>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     playingRef.current = playing;
+    syncPlaybackRef.current?.();
   }, [playing]);
 
   useEffect(() => {
@@ -469,8 +471,7 @@ export default function DeviceDemo3D({
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.enabled = false;
 
     const dom = renderer.domElement;
     dom.className = "block h-full w-full";
@@ -492,16 +493,7 @@ export default function DeviceDemo3D({
     const hemi = new THREE.HemisphereLight(0xffffff, 0x566480, 0.9);
     const keyLight = new THREE.DirectionalLight(0xfff8f0, 2.2);
     keyLight.position.set(4.6, 6.2, 5.6);
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.camera.near = 1;
-    keyLight.shadow.camera.far = 18;
-    keyLight.shadow.camera.left = -3.6;
-    keyLight.shadow.camera.right = 3.6;
-    keyLight.shadow.camera.top = 3.6;
-    keyLight.shadow.camera.bottom = -3.6;
-    keyLight.shadow.bias = -0.0005;
-    keyLight.shadow.radius = 3;
+    keyLight.castShadow = false;
 
     const rimLight = new THREE.DirectionalLight(0x7c9bff, 1.5);
     rimLight.position.set(-4.8, 3.2, -4.5);
@@ -579,13 +571,11 @@ export default function DeviceDemo3D({
     if (project.demoVideo) {
       videoEl = document.createElement("video");
       videoEl.src = project.demoVideo;
-      videoEl.preload = "auto";
+      videoEl.preload = "metadata";
       videoEl.muted = true;
       videoEl.loop = true;
       videoEl.playsInline = true;
       videoEl.crossOrigin = "anonymous";
-      videoEl.load();
-      if (playingRef.current) videoEl.play().catch(() => {});
       activeVideos.push(videoEl);
       videoTexture = configureCrispTexture(
         track(new THREE.VideoTexture(videoEl))
@@ -597,13 +587,11 @@ export default function DeviceDemo3D({
     if (project.demoMobileVideo) {
       mobileVideoEl = document.createElement("video");
       mobileVideoEl.src = project.demoMobileVideo;
-      mobileVideoEl.preload = "auto";
+      mobileVideoEl.preload = "metadata";
       mobileVideoEl.muted = true;
       mobileVideoEl.loop = true;
       mobileVideoEl.playsInline = true;
       mobileVideoEl.crossOrigin = "anonymous";
-      mobileVideoEl.load();
-      if (playingRef.current) mobileVideoEl.play().catch(() => {});
       activeVideos.push(mobileVideoEl);
       mobileVideoTexture = configureCrispTexture(
         track(new THREE.VideoTexture(mobileVideoEl))
@@ -1072,34 +1060,25 @@ export default function DeviceDemo3D({
 
     let raf = 0;
     let alive = true;
-    let inView = true;
+    let inView = false;
     let readySent = false;
-
-    const io = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-    });
-    io.observe(container);
 
     const cur = { y: 0, x: 0 };
 
-    const animate = () => {
-      if (!alive) return;
-      raf = requestAnimationFrame(animate);
-      if (!inView) return;
-
-      // Sync video playback when real .mp4/.webm demo video(s) are attached
-      videoRefs.current = [];
+    const syncVideos = () => {
+      const shouldPlay = inView && !document.hidden && playingRef.current;
       if (videoEl) {
-        if (playingRef.current && videoEl.paused) videoEl.play().catch(() => {});
-        else if (!playingRef.current && !videoEl.paused) videoEl.pause();
+        if (shouldPlay && videoEl.paused) videoEl.play().catch(() => {});
+        else if (!shouldPlay && !videoEl.paused) videoEl.pause();
       }
       if (mobileVideoEl) {
-        if (playingRef.current && mobileVideoEl.paused)
+        if (shouldPlay && mobileVideoEl.paused)
           mobileVideoEl.play().catch(() => {});
-        else if (!playingRef.current && !mobileVideoEl.paused)
-          mobileVideoEl.pause();
+        else if (!shouldPlay && !mobileVideoEl.paused) mobileVideoEl.pause();
       }
+    };
 
+    const renderFrame = () => {
       cur.y += (targetRot.y - cur.y) * 0.12;
       cur.x += (targetRot.x - cur.x) * 0.12;
 
@@ -1114,13 +1093,61 @@ export default function DeviceDemo3D({
         setReady(true);
       }
     };
-    raf = requestAnimationFrame(animate);
+
+    const animate = () => {
+      raf = 0;
+      if (!alive || !inView || document.hidden) return;
+      renderFrame();
+      raf = requestAnimationFrame(animate);
+    };
+
+    const startLoop = () => {
+      if (!alive || raf !== 0) return;
+      raf = requestAnimationFrame(animate);
+    };
+
+    const stopLoop = () => {
+      if (raf !== 0) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+
+    const updateActiveState = () => {
+      syncVideos();
+      if (inView && !document.hidden) {
+        startLoop();
+      } else {
+        stopLoop();
+      }
+    };
+
+    syncPlaybackRef.current = syncVideos;
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        updateActiveState();
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(container);
+
+    const onVisibilityChange = () => {
+      updateActiveState();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    // Render one initial frame so the device is visible immediately on mount
+    renderFrame();
 
     return () => {
       alive = false;
-      cancelAnimationFrame(raf);
+      syncPlaybackRef.current = null;
+      stopLoop();
       ro.disconnect();
       io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       dom.removeEventListener("pointerdown", onPointerDown);
       dom.removeEventListener("pointermove", onPointerMove);
       dom.removeEventListener("pointerup", onPointerUp);
@@ -1156,7 +1183,7 @@ export default function DeviceDemo3D({
     >
       {!ready ? (
         <div className="flex h-full w-full items-center justify-center">
-          <span className="text-xs font-semibold text-[#3B4454]">
+          <span className="text-xs font-semibold text-[#4E586B]">
             {lang === "en" ? "Loading 3D demo..." : "Memuat demo 3D..."}
           </span>
         </div>

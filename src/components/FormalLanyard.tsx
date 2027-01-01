@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 const frontImage = "/images/lanyard-front.webp";
 const backImage = "/images/lanyard-back.webp";
@@ -23,7 +23,12 @@ function swingPosition(
   );
 }
 
-interface DragGesture {
+interface StrapMetrics {
+  center: number;
+  length: number;
+}
+
+interface DragGesture extends StrapMetrics {
   id: number;
   x: number;
   y: number;
@@ -32,25 +37,31 @@ interface DragGesture {
   velocityX: number;
   velocityY: number;
   time: number;
-  length: number;
-  center: number;
   reach: number;
   paths: NodeListOf<SVGPathElement>;
 }
 
-function moveLanyard(
+function buildStrapCurve(
+  center: number,
+  length: number,
+  x: number,
+  y: number,
+  bend: number
+) {
+  const endY = Math.max(8, length + y - 2);
+  return `M ${center.toFixed(2)} 0 C ${(center + bend).toFixed(2)} ${(endY * 0.36).toFixed(2)} ${(center + x - bend * 0.28).toFixed(2)} ${(endY * 0.72).toFixed(2)} ${(center + x).toFixed(2)} ${endY.toFixed(2)}`;
+}
+
+function applyLanyardPose(
   stage: HTMLDivElement,
   paths: NodeListOf<SVGPathElement>,
   x: number,
   y: number,
-  grip: Pick<DragGesture, "center" | "length">,
+  metrics: StrapMetrics,
   bend: number
 ) {
-  const { center, length } = grip;
-  const end = length + y + 4;
-  const curve = `M ${center} 0 C ${(center + bend).toFixed(2)} ${(end * 0.35).toFixed(2)} ${(center + x - bend * 0.28).toFixed(2)} ${(end * 0.72).toFixed(2)} ${(center + x).toFixed(2)} ${end}`;
+  const curve = buildStrapCurve(metrics.center, metrics.length, x, y, bend);
   for (const path of paths) path.setAttribute("d", curve);
-  stage.dataset.swinging = "";
   stage.style.setProperty("--lanyard-x", `${x}px`);
   stage.style.setProperty("--lanyard-y", `${y}px`);
   stage.style.setProperty("--lanyard-tilt", `${clamp(-x * 0.32, -28, 28)}deg`);
@@ -64,30 +75,49 @@ interface FormalLanyardProps {
 export default function FormalLanyard({ en = false }: FormalLanyardProps) {
   const stage = useRef<HTMLDivElement | null>(null);
   const strap = useRef<SVGSVGElement | null>(null);
+  const cardRef = useRef<HTMLButtonElement | null>(null);
   const gesture = useRef<DragGesture | null>(null);
   const dragged = useRef(false);
   const recoil = useRef(0);
   const pose = useRef({ x: 0, y: 0, bend: 0 });
   const [flipped, setFlipped] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = stage.current;
-    if (!element) return;
-    let width = element.clientWidth;
+    const svg = strap.current;
+    const card = cardRef.current;
+    if (!element || !svg || !card) return;
+
+    const drawRestStrap = () => {
+      const paths = svg.querySelectorAll("path");
+      const metrics: StrapMetrics = {
+        center: element.clientWidth / 2,
+        length: Math.max(1, card.offsetTop),
+      };
+      applyLanyardPose(element, paths, 0, 0, metrics, 0);
+    };
+
+    drawRestStrap();
+
+    let lastWidth = element.clientWidth;
+    let lastTop = card.offsetTop;
+
     const resize =
       typeof ResizeObserver === "undefined"
         ? null
         : new ResizeObserver(() => {
             const nextWidth = element.clientWidth;
-            if (nextWidth === width) return;
-            width = nextWidth;
+            const nextTop = card.offsetTop;
+            if (nextWidth === lastWidth && nextTop === lastTop) return;
+            lastWidth = nextWidth;
+            lastTop = nextTop;
             gesture.current = null;
             cancelAnimationFrame(recoil.current);
             pose.current = { x: 0, y: 0, bend: 0 };
-            delete element.dataset.swinging;
             delete element.dataset.dragging;
-            element.removeAttribute("style");
+            drawRestStrap();
           });
+
     resize?.observe(element);
     return () => {
       resize?.disconnect();
@@ -119,7 +149,7 @@ export default function FormalLanyard({ en = false }: FormalLanyardProps) {
       velocityY: 0,
       time: event.timeStamp,
       length: Math.max(1, card.offsetTop),
-      center: card.offsetLeft,
+      center: stage.current.clientWidth / 2,
       reach: Math.max(
         0,
         Math.min(120, (stage.current.clientWidth - card.offsetWidth) / 2 - 8)
@@ -148,7 +178,7 @@ export default function FormalLanyard({ en = false }: FormalLanyardProps) {
     const bend = clamp(x * 0.22 - start.velocityX * 0.046, -42, 42);
     pose.current = { x, y, bend };
     stage.current.dataset.dragging = "";
-    moveLanyard(stage.current, start.paths, x, y, start, bend);
+    applyLanyardPose(stage.current, start.paths, x, y, start, bend);
   }
 
   function finishDrag(event: React.PointerEvent<HTMLButtonElement>) {
@@ -189,12 +219,7 @@ export default function FormalLanyard({ en = false }: FormalLanyardProps) {
         : nextX * 0.22 +
           swingPosition(bend - x * 0.22, -x * 3, elapsed, 12, 4.5);
       pose.current = { x: nextX, y: nextY, bend: nextBend };
-      if (finished) {
-        delete lanyard.dataset.swinging;
-        lanyard.removeAttribute("style");
-      } else {
-        moveLanyard(lanyard, grip.paths, nextX, nextY, grip, nextBend);
-      }
+      applyLanyardPose(lanyard, grip.paths, nextX, nextY, grip, nextBend);
       if (!finished) recoil.current = requestAnimationFrame(settle);
     }
     recoil.current = requestAnimationFrame(settle);
@@ -213,11 +238,12 @@ export default function FormalLanyard({ en = false }: FormalLanyardProps) {
       <svg className="formal-lanyard-curve" ref={strap} aria-hidden="true">
         <path className="formal-lanyard-edge" />
         <path className="formal-lanyard-band" />
-        <path className="formal-lanyard-stitch" transform="translate(-4.2)" />
-        <path className="formal-lanyard-stitch" transform="translate(4.2)" />
+        <path className="formal-lanyard-stitch formal-lanyard-stitch-left" />
+        <path className="formal-lanyard-stitch formal-lanyard-stitch-right" />
       </svg>
 
       <button
+        ref={cardRef}
         type="button"
         className="formal-lanyard-static"
         onClick={flipCard}

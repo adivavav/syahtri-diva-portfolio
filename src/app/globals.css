@@ -173,45 +173,13 @@
   -webkit-mask-image: linear-gradient(to bottom, #000000 78%, transparent 100%);
 }
 
-/* Formal interactive lanyard stage (3D WebGL + accessible SVG/button fallback) */
+/* Formal interactive lanyard stage (single always-visible SVG strap + spring physics) */
 .formal-lanyard {
   position: relative;
   width: 100%;
   height: 100%;
   overflow: visible;
-}
-
-.formal-lanyard .react-bits-lanyard {
-  position: absolute;
-  inset: 0;
-}
-
-.formal-lanyard:has(canvas[data-ready]) .formal-lanyard-static,
-.formal-lanyard:has(canvas[data-ready])::before,
-.formal-lanyard:has(canvas[data-ready]) .formal-lanyard-curve {
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.formal-lanyard canvas:not([data-ready]) {
-  visibility: hidden;
-}
-
-.formal-lanyard::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 14px;
-  height: 146px;
-  transform: translateX(-50%);
-  border-inline: 1px dashed rgba(255, 255, 255, 0.25);
-  background: linear-gradient(90deg, #171a21, #2c313c 50%, #171a21);
-  box-shadow: 0 4px 10px rgba(24, 27, 32, 0.16);
-}
-
-.formal-lanyard[data-swinging]::before {
-  visibility: hidden;
+  perspective: 900px;
 }
 
 .formal-lanyard-curve {
@@ -221,11 +189,6 @@
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  visibility: hidden;
-}
-
-.formal-lanyard[data-swinging] .formal-lanyard-curve {
-  visibility: visible;
 }
 
 .formal-lanyard-curve path {
@@ -235,18 +198,26 @@
 
 .formal-lanyard-edge {
   stroke: #12141a;
-  stroke-width: 16px;
+  stroke-width: 15px;
 }
 
 .formal-lanyard-band {
   stroke: #242933;
-  stroke-width: 13px;
+  stroke-width: 12.2px;
 }
 
 .formal-lanyard-stitch {
   stroke: rgba(255, 255, 255, 0.28);
-  stroke-width: 1.1px;
+  stroke-width: 1.05px;
   stroke-dasharray: 4 4;
+}
+
+.formal-lanyard-stitch-left {
+  transform: translateX(-3.8px);
+}
+
+.formal-lanyard-stitch-right {
+  transform: translateX(3.8px);
 }
 
 .formal-lanyard-static {
@@ -473,9 +444,20 @@
 }
 
 @media (max-width: 1023px) {
-  .formal-lanyard::before {
-    height: 44px;
-    width: 11px;
+  .formal-lanyard-edge {
+    stroke-width: 12px;
+  }
+
+  .formal-lanyard-band {
+    stroke-width: 9.6px;
+  }
+
+  .formal-lanyard-stitch-left {
+    transform: translateX(-2.8px);
+  }
+
+  .formal-lanyard-stitch-right {
+    transform: translateX(2.8px);
   }
 
   .formal-lanyard-static {
