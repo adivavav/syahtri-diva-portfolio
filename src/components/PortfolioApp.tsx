@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ProjectCaseStudy } from "@/data/caseStudies";
 import type { CompetencyTile, Lang, PortfolioData } from "@/data/portfolio";
 import Bell3D from "./Bell3D";
+import BrandMark from "./BrandMark";
 import CertificatesSection from "./CertificatesSection";
 import ContactFooter from "./ContactFooter";
 import FormalLanyard from "./FormalLanyard";
@@ -191,7 +192,7 @@ export default function PortfolioApp({ data, caseStudies }: PortfolioAppProps) {
         }`}
       >
         <div className="pointer-events-auto mx-3 mt-2 flex h-[56px] items-center justify-between gap-4 rounded-2xl border border-white/90 bg-white/86 px-3.5 shadow-[0_8px_24px_-14px_rgba(24,27,32,0.24)] backdrop-blur-xl sm:mx-4 md:mx-auto md:mt-0 md:h-[76px] md:max-w-[940px] md:rounded-none md:border-0 md:bg-transparent md:px-6 md:shadow-none md:backdrop-blur-none lg:px-8">
-          {/* Brand lockup inspired by terminal-monogram navbar */}
+          {/* Minimalist symbolic SD brand mark */}
           <a
             href="#tentang"
             onClick={(event) => {
@@ -202,17 +203,10 @@ export default function PortfolioApp({ data, caseStudies }: PortfolioAppProps) {
                 window.scrollTo({ top: 0, behavior: "auto" });
               }
             }}
-            className="group flex shrink-0 flex-col leading-none"
-            aria-label="Syahtri Diva"
+            className="group flex shrink-0 items-center"
+            aria-label={data.profile.name}
           >
-            <span className="font-mono text-lg font-extrabold tracking-tight text-[#333333] sm:text-xl">
-              <span className="text-[#364C84]">&lt;</span>
-              SD
-              <span className="text-[#364C84]">&gt;_</span>
-            </span>
-            <span className="mt-0.5 text-[11px] font-semibold tracking-tight text-[#4E586B] transition-colors group-hover:text-[#364C84]">
-              {data.profile.name}
-            </span>
+            <BrandMark name={data.profile.name} />
           </a>
 
           <nav

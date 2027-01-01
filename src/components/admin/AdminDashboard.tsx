@@ -14,6 +14,7 @@ import type {
   PortfolioStateData,
   StoredPortfolioBundle,
 } from "@/lib/content-store";
+import BrandMark from "@/components/BrandMark";
 import ImageUploadField from "./ImageUploadField";
 
 type AdminSection =
@@ -246,12 +247,8 @@ export default function AdminDashboard({
         <div className="glass-card w-full max-w-[420px] rounded-[24px] p-6 sm:p-8">
           <div className="flex items-center justify-between">
             <div>
-              <span className="font-mono text-lg font-extrabold text-[#333333]">
-                <span className="text-[#364C84]">&lt;</span>
-                SD
-                <span className="text-[#364C84]">&gt;_</span>
-              </span>
-              <h1 className="mt-2 text-xl font-extrabold tracking-tight text-[#333333]">
+              <BrandMark size="sm" showName={false} />
+              <h1 className="mt-2.5 text-xl font-extrabold tracking-tight text-[#333333]">
                 Admin Dashboard
               </h1>
               <p className="mt-1 text-xs text-[#4E586B]">
@@ -353,11 +350,7 @@ export default function AdminDashboard({
       <header className="sticky top-0 z-40 px-3 pt-2.5 md:hidden">
         <div className="flex h-[56px] items-center justify-between rounded-2xl border border-white/90 bg-white/92 px-3.5 shadow-[0_8px_24px_-14px_rgba(24,27,32,0.24)] backdrop-blur-xl">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-base font-extrabold text-[#333333]">
-              <span className="text-[#364C84]">&lt;</span>
-              SD
-              <span className="text-[#364C84]">&gt;_</span>
-            </span>
+            <BrandMark size="sm" showName={false} />
             <span className="rounded-full bg-[#D0D9F5] px-2 py-0.5 text-[10px] font-bold text-[#364C84]">
               Admin
             </span>
@@ -445,11 +438,7 @@ export default function AdminDashboard({
           <div className="glass-card sticky top-8 rounded-[22px] p-4">
             <div className="border-b border-black/10 pb-4">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-lg font-extrabold text-[#333333]">
-                  <span className="text-[#364C84]">&lt;</span>
-                  SD
-                  <span className="text-[#364C84]">&gt;_</span>
-                </span>
+                <BrandMark size="sm" showName={false} />
                 <span className="rounded-full bg-[#E7F1AB] px-2.5 py-0.5 text-[10px] font-bold text-[#333333]">
                   {storageMode === "turso" ? "Turso Cloud" : "SQLite Lokal"}
                 </span>

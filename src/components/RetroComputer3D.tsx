@@ -259,7 +259,7 @@ function drawRobotScreen(
   ctx.fillStyle = "rgba(147, 197, 253, 0.78)";
   ctx.font = "700 18px Consolas, monospace";
   ctx.textAlign = "center";
-  ctx.fillText(`<SD/> · ${safeLabel}`, w / 2, h - 24);
+  ctx.fillText(`SD · ${safeLabel}`, w / 2, h - 24);
 }
 
 export default function RetroComputer3D({ activeLabel }: RetroComputer3DProps) {
@@ -701,8 +701,8 @@ export default function RetroComputer3D({ activeLabel }: RetroComputer3DProps) {
       {!webglReady ? (
         <div className="flex h-full w-full items-center justify-center">
           <div className="glass-card flex h-44 w-56 flex-col items-center justify-center rounded-2xl p-4 text-center">
-            <span className="font-mono text-sm font-bold text-[#364C84]">
-              {"<SD/>"}
+            <span className="font-heading text-sm font-extrabold tracking-tight text-[#364C84]">
+              SD
             </span>
             <span className="mt-1 text-xs font-semibold text-[#333333]">
               {activeLabel}

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { ContactChannel, Lang, ProjectItem } from "@/data/portfolio";
 import { safeContactUrl } from "@/lib/security";
+import BrandMark from "./BrandMark";
 import SelectionHeading from "./SelectionHeading";
 
 interface ContactFooterProps {
@@ -373,17 +374,7 @@ export default function ContactFooter({
             {/* 5. Bottom-Right Wide Frosted Brand + Back-to-Top Card */}
             <div className="glass-card col-span-1 flex min-h-[96px] flex-col justify-between rounded-[18px] bg-gradient-to-br from-[#FFFDF5]/90 via-[#D0D9F5]/65 to-[#95B1EE]/40 p-3.5 sm:col-span-7 sm:min-h-[104px] sm:flex-row sm:items-center sm:justify-between sm:rounded-[20px] sm:p-5">
               <div className="min-w-0">
-                <p className="font-mono text-sm font-extrabold tracking-tight text-[#333333] sm:text-base">
-                  <span className="text-[#364C84]">&lt;</span>
-                  SD
-                  <span className="text-[#364C84]">&gt;_</span>
-                </p>
-                <p className="mt-0.5 truncate text-xs font-bold text-[#333333] sm:text-sm">
-                  {name}
-                </p>
-                <p className="hidden text-[11px] font-medium text-[#4E586B] sm:block">
-                  {role}
-                </p>
+                <BrandMark size="sm" name={name} badge={role} />
               </div>
 
               <button
