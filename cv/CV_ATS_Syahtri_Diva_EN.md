@@ -23,6 +23,11 @@ Vocational Program in Office Automation and Governance | BNSP Competency Certifi
 
 ## EXPERIENCE
 
+**Universitas Amikom Yogyakarta** | Sep 2026 - Present
+Practicum Assistant (Data Structures, Advanced Database Management Systems, Operating Systems)
+- Assisted and guided students during lab practicum sessions for Data Structures, Advanced Database Management Systems, and Operating Systems.
+- Supported assignment review and grading of student practicum submissions in accordance with lecturer guidelines.
+
 **Department of Education, Youth, and Sports of D.I. Yogyakarta Province** | Jan - Mar 2023 & Jul - Aug 2023
 Office Administration and Automation Intern (Work Placement / PKL)
 - Completed a 5-month work placement across two terms (January 2 - March 31, 2023 and July 3 - August 31, 2023) in a regional government agency with a Good evaluation rating.

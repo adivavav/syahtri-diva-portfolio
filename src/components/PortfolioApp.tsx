@@ -846,6 +846,47 @@ export default function PortfolioApp({ data, caseStudies }: PortfolioAppProps) {
           </ol>
         </section>
 
+        {/* Centered Experience section directly below Education */}
+        {data.experiences && data.experiences.length > 0 ? (
+          <section
+            id="pengalaman"
+            aria-labelledby="experience-heading"
+            className="mx-auto mt-12 max-w-[540px] scroll-mt-20 sm:mt-14 md:mt-16 md:scroll-mt-24"
+          >
+            <SelectionHeading
+              id="experience-heading"
+              align="center"
+              cursorCorner="bottom-right"
+            >
+              {en ? "Experience" : "Pengalaman"}
+            </SelectionHeading>
+
+            <ol className="mt-6 space-y-4 sm:mt-8 sm:space-y-5">
+              {data.experiences.map((exp) => (
+                <li
+                  key={exp.id}
+                  className="grid grid-cols-[108px_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[152px_minmax(0,1fr)] sm:gap-5"
+                >
+                  <span className="glass-logo-tile inline-flex w-fit items-center rounded-[10px] px-2.5 py-1 text-[10.5px] font-bold tracking-tight text-[#364C84] sm:px-3 sm:py-1.5 sm:text-xs">
+                    {exp.period[lang]}
+                  </span>
+                  <div>
+                    <h3 className="text-sm font-bold text-[#333333] sm:text-lg">
+                      {exp.role[lang]}
+                    </h3>
+                    <p className="mt-0.5 text-xs font-semibold text-[#364C84] sm:text-sm">
+                      {exp.organization}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#4E586B] sm:text-[13.5px]">
+                      {exp.summary[lang]}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : null}
+
         {/* Centered navbar-wide slim Software Skills carousel */}
         <section
           id="software"

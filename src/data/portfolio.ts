@@ -21,6 +21,14 @@ export interface EducationItem {
   location: string;
 }
 
+export interface ExperienceItem {
+  id: string;
+  period: LocalizedText;
+  role: LocalizedText;
+  organization: string;
+  summary: LocalizedText;
+}
+
 export type SoftwareLogoId =
   | "nextjs"
   | "react"
@@ -123,6 +131,7 @@ export interface PortfolioData {
   };
   competencies: CompetencyTile[];
   education: EducationItem[];
+  experiences?: ExperienceItem[];
   software: SoftwareItem[];
   projects: ProjectItem[];
   certificates: CertificateItem[];
@@ -225,6 +234,35 @@ export const portfolioData = {
       location: "Yogyakarta",
     },
   ] satisfies EducationItem[],
+
+  experiences: [
+    {
+      id: "asisten-praktikum-amikom",
+      period: { id: "Sep 2026 - Sekarang", en: "Sep 2026 - Present" },
+      role: {
+        id: "Asisten Praktikum",
+        en: "Practicum Assistant",
+      },
+      organization: "Universitas Amikom Yogyakarta",
+      summary: {
+        id: "Mendampingi praktikum serta membantu koreksi tugas dan penilaian pada mata kuliah Struktur Data, Sistem Manajemen Basis Data Lanjut, dan Sistem Operasi.",
+        en: "Assisting lab practicum sessions, assignment reviews, and grading for Data Structures, Advanced Database Management Systems, and Operating Systems.",
+      },
+    },
+    {
+      id: "pkl-disdikpora-diy",
+      period: { id: "Jan - Agu 2023", en: "Jan - Aug 2023" },
+      role: {
+        id: "Praktik Kerja Lapangan (PKL)",
+        en: "Office Administration Intern (PKL)",
+      },
+      organization: "Dinas Pendidikan, Pemuda, dan Olahraga Provinsi DIY",
+      summary: {
+        id: "Mendukung operasional administrasi perkantoran, pengelolaan dokumen dan arsip surat, serta pencatatan data instansi selama 5 bulan (2 periode).",
+        en: "Assisted daily office administration, document and correspondence archiving, and structured administrative data recording across 5 months (2 terms).",
+      },
+    },
+  ] satisfies ExperienceItem[],
 
   software: [
     { id: "nextjs", name: "Next.js", category: { id: "Frontend", en: "Frontend" } },

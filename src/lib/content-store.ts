@@ -146,6 +146,17 @@ async function getLocalSqlite(): Promise<SqliteDb | null> {
   }
 }
 
+function hydratePortfolio(raw: PortfolioStateData): PortfolioStateData {
+  return {
+    ...portfolioData,
+    ...raw,
+    experiences:
+      Array.isArray(raw.experiences) && raw.experiences.length > 0
+        ? raw.experiences
+        : portfolioData.experiences,
+  };
+}
+
 export async function readPortfolioBundle(): Promise<StoredPortfolioBundle> {
   const turso = getTursoConfig();
   if (turso) {
@@ -159,7 +170,7 @@ export async function readPortfolioBundle(): Promise<StoredPortfolioBundle> {
       const cRow = map.get("caseStudies");
       return {
         portfolio: pRow?.value
-          ? (JSON.parse(pRow.value) as PortfolioStateData)
+          ? hydratePortfolio(JSON.parse(pRow.value) as PortfolioStateData)
           : portfolioData,
         caseStudies: cRow?.value
           ? (JSON.parse(cRow.value) as CaseStudiesMap)
@@ -189,7 +200,7 @@ export async function readPortfolioBundle(): Promise<StoredPortfolioBundle> {
 
       return {
         portfolio: pRow?.value
-          ? (JSON.parse(pRow.value) as PortfolioStateData)
+          ? hydratePortfolio(JSON.parse(pRow.value) as PortfolioStateData)
           : portfolioData,
         caseStudies: cRow?.value
           ? (JSON.parse(cRow.value) as CaseStudiesMap)

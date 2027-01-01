@@ -23,6 +23,11 @@ Kompetensi Keahlian Otomatisasi dan Tata Kelola Perkantoran | Tersertifikasi Kom
 
 ## PENGALAMAN
 
+**Universitas Amikom Yogyakarta** | Sep 2026 - Sekarang
+Asisten Praktikum (Struktur Data, Sistem Manajemen Basis Data Lanjut, Sistem Operasi)
+- Mendampingi dan membantu kelancaran pelaksanaan sesi praktikum untuk mata kuliah Struktur Data, Sistem Manajemen Basis Data Lanjut, dan Sistem Operasi.
+- Membantu mengoreksi tugas praktikum serta menyusun penilaian hasil pekerjaan mahasiswa sesuai ketentuan dosen pengampu.
+
 **Dinas Pendidikan, Pemuda, dan Olahraga Provinsi DIY** | Jan - Mar 2023 & Jul - Agu 2023
 Praktik Kerja Lapangan (PKL) - Otomatisasi dan Tata Kelola Perkantoran
 - Menjalani Praktik Kerja Lapangan selama 5 bulan dalam dua periode (2 Januari - 31 Maret 2023 dan 3 Juli - 31 Agustus 2023) di lingkungan instansi pemerintahan daerah dengan hasil Baik.
