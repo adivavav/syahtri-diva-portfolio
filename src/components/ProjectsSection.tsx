@@ -339,7 +339,7 @@ export default function ProjectsSection({
               </div>
             </div>
 
-            {/* Center Borderless HD Rotating 3D Device (mounted ONLY on mobile viewports!) */}
+            {/* Center Borderless HD Rotating 3D Device (mounted ONLY on mobile viewports, always using repo poster!) */}
             <div className="my-auto flex w-full items-center justify-center">
               {viewportMode === "mobile" ? (
                 <MobileStage3D
@@ -348,8 +348,8 @@ export default function ProjectsSection({
                   }
                   title={activeMobileProject.title}
                   posterSrc={
-                    activeMobileProject.demoPoster ??
-                    activeMobileProject.image?.src
+                    activeMobileProject.image?.src ??
+                    activeMobileProject.demoPoster
                   }
                 />
               ) : null}
@@ -404,9 +404,84 @@ export default function ProjectsSection({
         </div>
       ) : null}
 
+      {/* Featured Top 3 Production Highlights for fast HRD / Technical Recruiter screening */}
+      {!mobileCatalogOnly ? (
+        <div className="mt-8 hidden md:block">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <p className="text-xs font-bold tracking-[0.12em] text-[#364C84] uppercase">
+              {en ? "Top 3 Featured Live Projects" : "3 Proyek Unggulan (Live Demo)"}
+            </p>
+            <span className="text-xs font-medium text-[#4E586B]">
+              {en
+                ? "Click a card to preview its 3D demo below"
+                : "Klik kartu untuk memutar demo 3D di bawah"}
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-3.5">
+            {projects.slice(0, 3).map((item) => {
+              const isSelected = item.id === selectedProject.id;
+              const live = item.liveUrl ? safeExternalUrl(item.liveUrl) : null;
+              return (
+                <div
+                  key={item.id}
+                  className={`glass-card flex flex-col justify-between rounded-2xl p-4 transition-all ${
+                    isSelected
+                      ? "ring-2 ring-[#364C84]"
+                      : "hover:border-[#364C84]/50"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-full bg-[#D0D9F5]/85 px-2.5 py-0.5 text-[10.5px] font-bold text-[#364C84]">
+                        {item.featuredBadge?.[lang] ?? item.projectType[lang]}
+                      </span>
+                      {live ? (
+                        <span className="rounded-full bg-[#E7F1AB]/95 px-2 py-0.5 text-[10px] font-bold text-[#333333]">
+                          Live
+                        </span>
+                      ) : null}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedId(item.id)}
+                      className="mt-2 block text-left text-base font-extrabold tracking-tight text-[#333333] hover:text-[#364C84]"
+                    >
+                      {item.title}
+                    </button>
+                    <p className="mt-1 text-xs font-medium text-[#4E586B]">
+                      {item.featuredMetric?.[lang] ?? item.demoTagline[lang]}
+                    </p>
+                  </div>
+
+                  <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
+                    {live ? (
+                      <a
+                        href={live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[34px] items-center rounded-full bg-[#364C84] px-3 text-[11px] font-bold text-[#FFFDF5] transition-colors hover:bg-[#283A68]"
+                      >
+                        {en ? "Live Demo" : "Buka Live"}
+                      </a>
+                    ) : null}
+                    <button
+                      type="button"
+                      onClick={() => setCaseStudyProject(item)}
+                      className="glass-logo-tile inline-flex min-h-[34px] items-center rounded-full px-3 text-[11px] font-bold text-[#333333] transition-colors hover:border-[#364C84] hover:text-[#364C84]"
+                    >
+                      {en ? "Case Study" : "Studi Kasus"}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
+
       {/* Desktop & Tablet Interactive Numbered Tab Showcase + Dark Charcoal Preview Stage */}
       {!mobileCatalogOnly ? (
-      <div className="mt-10 hidden grid-cols-1 gap-5 md:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:items-stretch">
+      <div className="mt-6 hidden grid-cols-1 gap-5 md:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:items-stretch">
         <div
           role="tablist"
           aria-label={

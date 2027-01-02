@@ -99,6 +99,27 @@ export default function SoftwareLogo({ id }: SoftwareLogoProps) {
         </svg>
       );
 
+    case "postgresql":
+      return (
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <circle cx="19" cy="19" r="16.5" fill="#336791" />
+          <path
+            d="M12.5 14.5C12.5 11.4 15.4 9.5 19 9.5C22.6 9.5 25.5 11.4 25.5 14.5V21.2C25.5 23.6 24.1 25.3 22 25.8V28.4C22 29.3 21.1 29.8 20.4 29.3L18.4 27.9C15 27.7 12.5 25.2 12.5 21.5V14.5Z"
+            stroke="#FFFFFF"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <circle cx="16.3" cy="15.5" r="1.3" fill="#FFFFFF" />
+          <circle cx="21.7" cy="15.5" r="1.3" fill="#FFFFFF" />
+          <path
+            d="M18.8 18.8C18.8 21.8 20.2 23.4 22.8 23.4"
+            stroke="#FFFFFF"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+
     case "python":
       return (
         <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">

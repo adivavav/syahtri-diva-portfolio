@@ -157,6 +157,7 @@
       <h1>SYAHTRI DIVA</h1>
       <div class="subtitle">Full-Stack Web Developer</div>
       <div class="contact-line">
+        Portfolio: <a href="https://adivasht.me">adivasht.me</a> |
         Email: <a href="mailto:syhtdiva2113@gmail.com">syhtdiva2113@gmail.com</a> |
         LinkedIn: <a href="https://www.linkedin.com/in/syahtri-diva-b11406397">linkedin.com/in/syahtri-diva-b11406397</a> |
         GitHub: <a href="https://github.com/adivavav">github.com/adivavav</a>
@@ -166,7 +167,7 @@
     <section>
       <h2>Ringkasan</h2>
       <p>
-        Mahasiswa S1 Sistem Informasi Universitas Amikom Yogyakarta (IPK 3,91/4,00) dengan fokus pada pengembangan aplikasi web full-stack menggunakan Next.js, React, TypeScript, Laravel, dan MySQL. Berpengalaman membangun sistem operasional dan layanan berbasis web mulai dari menu QR dan kasir POS, platform reservasi dan keuangan, portal helpdesk dengan pemantauan SLA, platform tiket terintegrasi Midtrans, hingga aplikasi Android native menggunakan Kotlin dan Room SQLite. Memiliki kemampuan pengolahan data menggunakan Python dan Rust serta perancangan antarmuka dengan Figma.
+        Mahasiswa S1 Sistem Informasi Universitas Amikom Yogyakarta (IPK 3,91/4,00), Asisten Praktikum pada 3 mata kuliah inti, dan Semifinalis STACK GDGoC ITB Hackathon 2026. Berfokus pada pengembangan aplikasi web full-stack menggunakan Next.js, React, TypeScript, Laravel, PostgreSQL, dan MySQL dengan lebih dari 5 aplikasi aktif di produksi, mencakup platform open trip dengan kunci kursi atomik dan Midtrans 2 tahap, sistem POS dan menu QR kafe, platform reservasi dan keuangan, portal helpdesk SLA, hingga aplikasi Android native (Kotlin, Room SQLite) dan dashboard analisis data.
       </p>
     </section>
 
@@ -221,14 +222,24 @@
 
       <div class="entry">
         <div class="entry-head">
+          <div class="entry-title">Kelana - Platform Open Trip Lintas Pulau Indonesia</div>
+          <div class="entry-meta">Full-Stack Web Developer</div>
+        </div>
+        <div class="entry-sub">Next.js 16, TypeScript, Prisma, PostgreSQL, Midtrans Snap, Vercel Blob, Vitest | kelana-zeta.vercel.app</div>
+        <ul>
+          <li>Membangun platform pemesanan open trip 6 destinasi Indonesia dengan penguncian kursi atomik (anti-oversell), hold kuota 30 menit otomatis via Cron, kode promo, dan pembayaran 2 tahap (Bayar Penuh atau DP 30%) terverifikasi webhook SHA-512 Midtrans.</li>
+          <li>Mengembangkan e-tiket siap cetak ber-barcode dengan proteksi token serta dashboard admin lengkap (kelola booking/pelunasan DP, ekspor CSV manifest, audit log, upload foto Vercel Blob, CSP/HSTS/CSRF, dan pengujian otomatis Vitest).</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
           <div class="entry-title">Cafe Kuva - Sistem POS dan Menu QR Kafe</div>
           <div class="entry-meta">Full-Stack Web Developer</div>
         </div>
-        <div class="entry-sub">Next.js, Laravel, PHP, MySQL, JavaScript | github.com/adivavav/cafe-kuva</div>
+        <div class="entry-sub">Next.js, Laravel, PHP, MySQL, JavaScript | cafe-kuva.vercel.app</div>
         <ul>
-          <li>Merancang dan membangun aplikasi operasional kafe terpadu yang menghubungkan pemesanan mandiri melalui QR meja, antrean kasir POS, layar dapur, dan laporan pemilik.</li>
-          <li>Menyusun katalog 15 menu dalam 5 kategori lengkap dengan kustomisasi pesanan serta dukungan bahasa Indonesia dan Inggris pada antarmuka pelanggan.</li>
-          <li>Memisahkan hak akses dan alur kerja pelanggan, staf kasir/dapur, serta pemilik untuk pemantauan omzet dan pengelolaan daftar menu.</li>
+          <li>Merancang dan membangun aplikasi operasional kafe terpadu yang menghubungkan pemesanan mandiri melalui QR meja (15 menu, 5 kategori, dwibahasa ID/EN), antrean kasir POS, layar dapur, dan laporan omzet pemilik dengan pemisahan hak akses peran.</li>
         </ul>
       </div>
 
@@ -331,10 +342,10 @@
     <section>
       <h2>Keahlian Teknis</h2>
       <ul class="skills-list">
-        <li><strong>Bahasa Pemrograman:</strong> TypeScript, JavaScript, PHP, Kotlin, Python, Rust, SQL</li>
+        <li><strong>Bahasa Pemrograman:</strong> TypeScript, JavaScript, PHP, Kotlin, Python, SQL</li>
         <li><strong>Frontend dan Web 3D:</strong> Next.js, React, Tailwind CSS, Blade, Vite, Three.js, GSAP, Zustand</li>
-        <li><strong>Backend dan Integrasi:</strong> Laravel, Node.js, REST API, Midtrans Payment Gateway</li>
-        <li><strong>Basis Data:</strong> MySQL, SQLite, Room (Android), Cloudflare D1</li>
+        <li><strong>Backend, Keamanan, dan Integrasi:</strong> Laravel, Node.js, Prisma ORM, REST API, Midtrans Snap (SHA-512 Webhook), Vitest</li>
+        <li><strong>Basis Data dan Penyimpanan:</strong> PostgreSQL, MySQL, SQLite, Turso (libSQL), Room (Android), Cloudflare D1, Vercel Blob</li>
         <li><strong>Perangkat, Visualisasi Data, dan Desain:</strong> Looker Studio, Figma (Desain UI/UX), Visual Studio Code, Android Studio, Git, GitHub, Vercel, Cloudflare Pages</li>
         <li><strong>Bahasa:</strong> Bahasa Indonesia (Aktif), Bahasa Inggris (Tersertifikasi Global English Proficiency Test)</li>
       </ul>

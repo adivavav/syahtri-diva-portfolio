@@ -595,10 +595,16 @@ export default function PortfolioApp({ data, caseStudies }: PortfolioAppProps) {
               {/* Identity + compact square IPK card paired cleanly beside lanyard */}
               <div className="flex flex-col items-start gap-2.5 pt-2">
                 <div>
-                  <h1 className="text-[26px] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#333333] sm:text-3xl">
+                  <span className="inline-flex items-center rounded-full bg-[#D0D9F5]/85 px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-[#364C84]">
+                    {en ? "Open for Intern / Junior" : "Terbuka: Magang / Junior"}
+                  </span>
+                  <h1 className="mt-1.5 text-[26px] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#333333] sm:text-3xl">
                     Syahtri Diva
                   </h1>
-                  <p className="mt-1 text-xs font-medium text-[#4E586B] sm:text-sm">
+                  <p className="mt-1 text-xs font-semibold text-[#364C84] sm:text-sm">
+                    {data.profile.role[lang]}
+                  </p>
+                  <p className="mt-0.5 text-[11px] font-medium text-[#4E586B] sm:text-xs">
                     {data.profile.major[lang]}
                   </p>
                 </div>
@@ -652,7 +658,7 @@ export default function PortfolioApp({ data, caseStudies }: PortfolioAppProps) {
               </div>
             </div>
 
-            {/* Unified About Diva card + 5 competency tiles directly beneath */}
+            {/* Unified About Diva card + proof highlights + direct CTAs + 5 competency tiles */}
             <article className="glass-card relative mt-3 rounded-[20px] p-4 pt-5">
               <Bell3D en={en} />
               <h2 className="pl-6 text-sm font-bold tracking-[-0.02em] text-[#333333]">
@@ -661,6 +667,28 @@ export default function PortfolioApp({ data, caseStudies }: PortfolioAppProps) {
               <p className="mt-2 text-[12.5px] leading-relaxed text-[#333333]">
                 {data.profile.bio[lang]}
               </p>
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                <span className="rounded-full bg-[#D0D9F5]/80 px-2.5 py-1 text-[10.5px] font-semibold text-[#364C84]">
+                  {en ? "Practicum Assistant (3 CS Courses)" : "Asisten Praktikum 3 MK Inti"}
+                </span>
+                <span className="rounded-full bg-[#E7F1AB]/90 px-2.5 py-1 text-[10.5px] font-semibold text-[#333333]">
+                  {en ? "Semifinalist GDGoC ITB Hackathon" : "Semifinalis Hackathon GDGoC ITB"}
+                </span>
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <a
+                  href="#proyek"
+                  className="inline-flex min-h-[40px] items-center rounded-full bg-[#364C84] px-4 text-xs font-bold text-[#FFFDF5] transition-colors hover:bg-[#283A68]"
+                >
+                  {en ? "View Projects" : "Lihat Proyek"}
+                </a>
+                <a
+                  href="#kontak"
+                  className="glass-logo-tile inline-flex min-h-[40px] items-center rounded-full px-4 text-xs font-bold text-[#333333] transition-colors hover:border-[#364C84] hover:text-[#364C84]"
+                >
+                  {en ? "Contact" : "Hubungi"}
+                </a>
+              </div>
             </article>
 
             <div
@@ -697,14 +725,36 @@ export default function PortfolioApp({ data, caseStudies }: PortfolioAppProps) {
             <div className="lg:pointer-events-none lg:relative lg:z-20 lg:grid lg:grid-cols-[272px_250px_240px] lg:items-start lg:justify-center lg:gap-4">
             {/* Left wing: frosted About card with interactive 3D bell + staggered 5 tiles */}
             <div className="order-1 flex flex-col gap-3 sm:gap-4 lg:order-1 lg:pointer-events-none lg:pt-4">
-              <article className="glass-card relative w-full rounded-[18px] p-3.5 pt-5 sm:max-w-[254px] sm:rounded-[22px] sm:p-5 sm:pt-6 lg:pointer-events-auto">
+              <article className="glass-card relative w-full rounded-[18px] p-3.5 pt-5 sm:max-w-[266px] sm:rounded-[22px] sm:p-5 sm:pt-6 lg:pointer-events-auto">
                 <Bell3D en={en} />
                 <h2 className="pl-5 text-[13px] font-bold tracking-[-0.02em] text-[#333333] sm:pl-6 sm:text-base">
                   {en ? "About Diva" : "Tentang Diva"}
                 </h2>
-                <p className="mt-2 text-[11.5px] leading-relaxed text-[#333333] sm:mt-3 sm:text-[13.5px]">
+                <p className="mt-2 text-[11.5px] leading-relaxed text-[#333333] sm:mt-2.5 sm:text-[13px]">
                   {data.profile.bio[lang]}
                 </p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  <span className="rounded-full bg-[#D0D9F5]/85 px-2.5 py-0.5 text-[10px] font-semibold text-[#364C84]">
+                    {en ? "Practicum Assistant · 3 CS Courses" : "Asisten Praktikum · 3 MK Inti"}
+                  </span>
+                  <span className="rounded-full bg-[#E7F1AB]/90 px-2.5 py-0.5 text-[10px] font-semibold text-[#333333]">
+                    {en ? "Semifinalist GDGoC ITB 2026" : "Semifinalis Hackathon ITB 2026"}
+                  </span>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <a
+                    href="#proyek"
+                    className="inline-flex min-h-[38px] items-center rounded-full bg-[#364C84] px-3.5 text-xs font-bold text-[#FFFDF5] transition-colors hover:bg-[#283A68]"
+                  >
+                    {en ? "View Projects" : "Lihat Proyek"}
+                  </a>
+                  <a
+                    href="#kontak"
+                    className="glass-logo-tile inline-flex min-h-[38px] items-center rounded-full px-3.5 text-xs font-bold text-[#333333] transition-colors hover:border-[#364C84] hover:text-[#364C84]"
+                  >
+                    {en ? "Contact" : "Hubungi"}
+                  </a>
+                </div>
               </article>
 
               <div
@@ -738,12 +788,9 @@ export default function PortfolioApp({ data, caseStudies }: PortfolioAppProps) {
             {/* Right wing: identity + clean compact square GPA gauge card */}
             <div className="order-2 flex flex-col items-start gap-3 sm:gap-5 lg:order-3 lg:pointer-events-none lg:pt-8">
               <div className="lg:pointer-events-auto">
-                <div className="glass-logo-tile mb-2 inline-flex h-8 w-8 items-center justify-center rounded-full text-[#333333] sm:mb-3 sm:h-10 sm:w-10">
-                  <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                    <circle cx="9" cy="6" r="3" stroke="currentColor" strokeWidth="1.6" />
-                    <path d="M3.5 15C4.2 12.4 6.4 11 9 11C11.6 11 13.8 12.4 14.5 15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                  </svg>
-                </div>
+                <span className="mb-2.5 inline-flex items-center rounded-full bg-[#D0D9F5]/85 px-3 py-1 text-[11px] font-bold tracking-wide text-[#364C84]">
+                  {en ? "Open for Intern / Junior Role" : "Terbuka: Magang / Junior"}
+                </span>
                 <h1
                   id="hero-name"
                   className="text-[26px] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#333333] sm:text-[clamp(2.05rem,3.8vw,2.95rem)]"
@@ -752,7 +799,10 @@ export default function PortfolioApp({ data, caseStudies }: PortfolioAppProps) {
                   <br />
                   Diva
                 </h1>
-                <p className="mt-1.5 text-xs font-medium text-[#4E586B] sm:mt-2 sm:text-sm">
+                <p className="mt-1.5 text-xs font-bold text-[#364C84] sm:mt-2 sm:text-sm">
+                  {data.profile.role[lang]}
+                </p>
+                <p className="mt-0.5 text-xs font-medium text-[#4E586B] sm:text-[13px]">
                   {data.profile.major[lang]}
                 </p>
               </div>

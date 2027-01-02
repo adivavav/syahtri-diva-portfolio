@@ -62,27 +62,27 @@
     }
 
     section {
-      margin-top: 10pt;
+      margin-top: 8pt;
     }
 
     h2 {
-      font-size: 10.5pt;
+      font-size: 10.2pt;
       font-weight: 700;
       letter-spacing: 0.6pt;
       text-transform: uppercase;
       color: #000000;
       border-bottom: 0.8pt solid #444444;
-      padding-bottom: 2pt;
-      margin-bottom: 6pt;
+      padding-bottom: 1.5pt;
+      margin-bottom: 5pt;
     }
 
     p {
-      margin-bottom: 4pt;
+      margin-bottom: 3.5pt;
       text-align: justify;
     }
 
     .entry {
-      margin-bottom: 7pt;
+      margin-bottom: 5.5pt;
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -158,6 +158,7 @@
       <h1>SYAHTRI DIVA</h1>
       <div class="subtitle">Full-Stack Web Developer</div>
       <div class="contact-line">
+        Portfolio: <a href="https://adivasht.me">adivasht.me</a> |
         Email: <a href="mailto:syhtdiva2113@gmail.com">syhtdiva2113@gmail.com</a> |
         LinkedIn: <a href="https://www.linkedin.com/in/syahtri-diva-b11406397">linkedin.com/in/syahtri-diva-b11406397</a> |
         GitHub: <a href="https://github.com/adivavav">github.com/adivavav</a>
@@ -167,7 +168,7 @@
     <section>
       <h2>Summary</h2>
       <p>
-        Information Systems undergraduate at Universitas Amikom Yogyakarta (GPA 3.91/4.00) focused on full-stack web application development using Next.js, React, TypeScript, Laravel, and MySQL. Experienced in building operational and service-oriented systems, including table QR menus and POS cashiers, booking and finance platforms, SLA-tracked internal helpdesk portals, Midtrans-integrated ticketing platforms, interactive retail analytics dashboards, and offline-first native Android apps using Kotlin and Room SQLite. Familiar with data processing in Python and Rust as well as interface design in Figma.
+        Information Systems undergraduate at Universitas Amikom Yogyakarta (GPA 3.91/4.00), Practicum Assistant for 3 core CS courses, and Semifinalist at STACK GDGoC ITB Hackathon 2026. Focused on full-stack web engineering with Next.js, React, TypeScript, Laravel, PostgreSQL, and MySQL, with 5+ live deployed applications covering atomic-locked open trip booking and 2-stage Midtrans checkout, cafe QR POS systems, conflict-free reservation platforms, SLA helpdesk portals, offline-first Android apps (Kotlin, Room SQLite), and retail data dashboards.
       </p>
     </section>
 
@@ -222,14 +223,24 @@
 
       <div class="entry">
         <div class="entry-head">
+          <div class="entry-title">Kelana - Multi-Island Indonesian Open Trip Platform</div>
+          <div class="entry-meta">Full-Stack Web Developer</div>
+        </div>
+        <div class="entry-sub">Next.js 16, TypeScript, Prisma, PostgreSQL, Midtrans Snap, Vercel Blob, Vitest | kelana-zeta.vercel.app</div>
+        <ul>
+          <li>Built a 6-destination Indonesian open trip booking platform with atomic anti-oversell seat locking, 30-minute Cron-cleaned holds, promo codes, and 2-stage Midtrans Snap payments (Full or 30% DP) verified via SHA-512 webhooks.</li>
+          <li>Engineered privacy-guarded barcode e-tickets and an operational admin dashboard (booking and DP settlement, CSV manifest export, audit logs, Vercel Blob uploads, CSP/HSTS/CSRF hardening, and automated Vitest tests).</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
           <div class="entry-title">Cafe Kuva - Cafe POS and Table QR Ordering System</div>
           <div class="entry-meta">Full-Stack Web Developer</div>
         </div>
-        <div class="entry-sub">Next.js, Laravel, PHP, MySQL, JavaScript | github.com/adivavav/cafe-kuva</div>
+        <div class="entry-sub">Next.js, Laravel, PHP, MySQL, JavaScript | cafe-kuva.vercel.app</div>
         <ul>
-          <li>Designed and built an integrated cafe operations web platform connecting table QR self-ordering, cashier POS queues, kitchen displays, and owner financial reports.</li>
-          <li>Structured a 15-item menu catalog across 5 categories with order customization and bilingual (Indonesian/English) customer support.</li>
-          <li>Separated access roles and workflows across customers, cashier/kitchen staff, and owners for daily revenue monitoring and menu management.</li>
+          <li>Designed and built an integrated cafe operations platform connecting bilingual (ID/EN) table QR self-ordering (15 items across 5 categories), cashier POS queues, kitchen displays, and owner revenue reports with role-based access control.</li>
         </ul>
       </div>
 
@@ -332,10 +343,10 @@
     <section>
       <h2>Technical Skills</h2>
       <ul class="skills-list">
-        <li><strong>Programming Languages:</strong> TypeScript, JavaScript, PHP, Kotlin, Python, Rust, SQL</li>
+        <li><strong>Programming Languages:</strong> TypeScript, JavaScript, PHP, Kotlin, Python, SQL</li>
         <li><strong>Frontend and Web 3D:</strong> Next.js, React, Tailwind CSS, Blade, Vite, Three.js, GSAP, Zustand</li>
-        <li><strong>Backend and Integrations:</strong> Laravel, Node.js, REST API, Midtrans Payment Gateway</li>
-        <li><strong>Databases:</strong> MySQL, SQLite, Room (Android), Cloudflare D1</li>
+        <li><strong>Backend, Security, and Integrations:</strong> Laravel, Node.js, Prisma ORM, REST API, Midtrans Snap (SHA-512 Webhooks), Vitest</li>
+        <li><strong>Databases and Storage:</strong> PostgreSQL, MySQL, SQLite, Turso (libSQL), Room (Android), Cloudflare D1, Vercel Blob</li>
         <li><strong>Tools, Data Visualization, and Design:</strong> Looker Studio, Figma (UI/UX Design), Visual Studio Code, Android Studio, Git, GitHub, Vercel, Cloudflare Pages</li>
         <li><strong>Languages:</strong> Indonesian (Native), English (Certified via Global English Proficiency Test)</li>
       </ul>

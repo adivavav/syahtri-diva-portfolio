@@ -36,6 +36,7 @@ export type SoftwareLogoId =
   | "laravel"
   | "php"
   | "mysql"
+  | "postgresql"
   | "python"
   | "rust"
   | "threejs"
@@ -76,6 +77,8 @@ export interface ProjectItem {
   demoMobilePoster?: string;
   demoTagline: LocalizedText;
   demoCallouts: [LocalizedText, LocalizedText];
+  featuredBadge?: LocalizedText;
+  featuredMetric?: LocalizedText;
   image?: {
     src: string;
     width: number;
@@ -165,12 +168,12 @@ export const portfolioData = {
       },
     },
     bio: {
-      id: "Hai, aku Diva! Aku mahasiswa Sistem Informasi di Universitas Amikom Yogyakarta. Sekarang aku paling suka bikin web full stack karena aku bisa ngerjain tampilan yang dipakai pengguna sekaligus ngatur cara data diproses dan disimpan di balik layar.",
-      en: "Hi, I'm Diva! I study Information Systems at Universitas Amikom Yogyakarta. I'm most interested in building full-stack websites because I get to work on what people use and how the data behind it is processed and stored.",
+      id: "Mahasiswa S1 Sistem Informasi Universitas Amikom Yogyakarta (IPK 3,91) dan Asisten Praktikum 3 mata kuliah inti. Berfokus pada pengembangan web full-stack menggunakan Next.js, TypeScript, Laravel, dan PostgreSQL/MySQL dengan 5+ aplikasi ter-deploy langsung.",
+      en: "Information Systems undergraduate at Universitas Amikom Yogyakarta (GPA 3.91) and Practicum Assistant for 3 core CS courses. Focused on full-stack web engineering with Next.js, TypeScript, Laravel, and PostgreSQL/MySQL with 5+ live deployed applications.",
     },
     bioExtra: {
-      id: "Aku pakai Next.js untuk frontend di setiap web yang aku bangun. Untuk backend, aku biasanya pakai Laravel, dan MySQL jadi database yang paling sering aku gunakan. Buat olah data, aku pakai Python dan Rust. Aku juga suka eksplor desain antarmuka di Figma.",
-      en: "I build my frontends with Next.js and usually use Laravel and MySQL behind the scenes. I use Python and Rust to work with data, and I like exploring interface design in Figma.",
+      id: "Terbiasa merancang alur frontend responsif hingga arsitektur backend, skema basis data relasional, integrasi pembayaran Midtrans, pengujian otomatis, serta analisis data menggunakan Python dan Looker Studio.",
+      en: "Experienced across responsive frontend engineering, relational backend architecture, Midtrans payment integration, automated testing, and data analysis using Python and Looker Studio.",
     },
   },
 
@@ -192,14 +195,14 @@ export const portfolioData = {
     {
       id: "database",
       title: { id: "Database", en: "Database" },
-      detail: "MySQL · SQLite",
+      detail: "PostgreSQL · MySQL",
       variant: "charcoal",
       icon: "database",
     },
     {
       id: "data",
-      title: { id: "Olah Data", en: "Data Processing" },
-      detail: "Python · Rust",
+      title: { id: "Olah Data", en: "Data Analysis" },
+      detail: "Python · Looker",
       variant: "violet",
       icon: "data",
     },
@@ -271,8 +274,8 @@ export const portfolioData = {
     { id: "laravel", name: "Laravel", category: { id: "Backend", en: "Backend" } },
     { id: "php", name: "PHP", category: { id: "Backend", en: "Backend" } },
     { id: "mysql", name: "MySQL", category: { id: "Database", en: "Database" } },
+    { id: "postgresql", name: "PostgreSQL", category: { id: "Database", en: "Database" } },
     { id: "python", name: "Python", category: { id: "Olah Data", en: "Data" } },
-    { id: "rust", name: "Rust", category: { id: "Olah Data", en: "Data" } },
     { id: "threejs", name: "Three.js", category: { id: "Web 3D", en: "Web 3D" } },
     { id: "nodejs", name: "Node.js", category: { id: "Runtime", en: "Runtime" } },
     { id: "figma", name: "Figma", category: { id: "UI/UX", en: "UI/UX" } },
@@ -306,8 +309,19 @@ export const portfolioData = {
       ],
       demoDevices: "monitor-and-phone",
       url: "https://github.com/adivavav/Kelana",
-      demoPoster: "/images/projects/kelana.jpg",
-      demoMobilePoster: "/images/projects/kelana.jpg",
+      liveUrl: "https://kelana-zeta.vercel.app",
+      demoVideo: "/videos/projects/kelana-desktop.mp4",
+      demoMobileVideo: "/videos/projects/kelana-mobile.mp4",
+      demoPoster: "/videos/posters/kelana-desktop.webp",
+      demoMobilePoster: "/videos/posters/kelana-mobile.webp",
+      featuredBadge: {
+        id: "Full-Stack Produksi",
+        en: "Production Full-Stack",
+      },
+      featuredMetric: {
+        id: "Kunci kursi atomik · Midtrans DP 30% · Vitest",
+        en: "Atomic seat lock · Midtrans 30% DP · Vitest",
+      },
       demoTagline: {
         id: "Open trip lintas pulau, kunci kursi atomik, DP 30% & Midtrans Snap",
         en: "Multi-island open trips, atomic seat locks, 30% DP & Midtrans Snap",
@@ -360,10 +374,19 @@ export const portfolioData = {
       typeKeywords: ["pos", "kasir", "kafe", "cafe", "qr", "bisnis", "dapur", "f&b", "operasional"],
       demoDevices: "monitor-and-phone",
       url: "https://github.com/adivavav/cafe-kuva",
+      liveUrl: "https://cafe-kuva.vercel.app",
       demoVideo: "/videos/projects/cafe-kuva-desktop.mp4",
       demoMobileVideo: "/videos/projects/cafe-kuva-mobile.mp4",
       demoPoster: "/videos/posters/cafe-kuva-desktop.webp",
       demoMobilePoster: "/videos/posters/cafe-kuva-mobile.webp",
+      featuredBadge: {
+        id: "POS & Operasional",
+        en: "POS & Operations",
+      },
+      featuredMetric: {
+        id: "QR Meja · Kasir POS · Layar Dapur · Owner",
+        en: "Table QR · Cashier POS · Kitchen · Owner",
+      },
       demoTagline: {
         id: "Menu QR meja, kasir POS, layar dapur & laporan pemilik",
         en: "Table QR menu, cashier POS, kitchen display & owner reports",
@@ -414,6 +437,14 @@ export const portfolioData = {
       demoMobileVideo: "/videos/projects/kavia-graduation-mobile.mp4",
       demoPoster: "/videos/posters/kavia-graduation-desktop.webp",
       demoMobilePoster: "/videos/posters/kavia-graduation-mobile.webp",
+      featuredBadge: {
+        id: "Proyek Klien Nyata",
+        en: "Real Client Project",
+      },
+      featuredMetric: {
+        id: "Anti double-booking · Admin & Keuangan",
+        en: "Conflict-free booking · Ops & Finance",
+      },
       demoTagline: {
         id: "Portofolio fotografi, reservasi anti double-booking & admin",
         en: "Photography showcase, conflict-free booking & admin finance",
