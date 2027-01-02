@@ -1,4 +1,4 @@
-const CACHE_NAME = "diva-portfolio-v2-static-v1";
+const CACHE_NAME = "diva-portfolio-v2-static-v2";
 const PRECACHE_URLS = [
   "/",
   "/manifest.webmanifest",
@@ -48,18 +48,23 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first for HTML navigations so fresh content is always prioritized
+  // Stale-while-revalidate for HTML navigations so PWA opens instantly without white screen
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(request).then((cached) => {
+          const networkPromise = fetch(request)
+            .then((response) => {
+              if (response.ok) {
+                cache.put(request, response.clone());
+              }
+              return response;
+            })
+            .catch(() => cached || cache.match("/"));
+
+          return cached || networkPromise;
         })
-        .catch(() => caches.match(request).then((res) => res || caches.match("/")))
+      )
     );
     return;
   }

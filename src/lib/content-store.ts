@@ -51,6 +51,7 @@ async function tursoExecute(sql: string, args: TursoArg[] = []) {
       ],
     }),
     cache: "no-store",
+    signal: AbortSignal.timeout(2500),
   });
 
   if (!response.ok) {
@@ -162,7 +163,6 @@ export async function readPortfolioBundle(): Promise<StoredPortfolioBundle> {
   const turso = getTursoConfig();
   if (turso) {
     try {
-      await ensureTursoSchema();
       const rows = await tursoExecute(
         "SELECT key, value, updated_at FROM portfolio_state WHERE key IN ('portfolio', 'caseStudies')"
       );
