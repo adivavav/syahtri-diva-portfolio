@@ -310,9 +310,9 @@ export const portfolioData = {
       demoDevices: "monitor-and-phone",
       url: "https://github.com/adivavav/Kelana",
       liveUrl: "https://kelana-zeta.vercel.app",
-      demoVideo: "/videos/projects/kelana-desktop.mp4",
+      demoVideo: "/videos/projects/kelana-desktop.mp4?v=2",
       demoMobileVideo: "/videos/projects/kelana-mobile.mp4",
-      demoPoster: "/videos/posters/kelana-desktop.webp",
+      demoPoster: "/videos/posters/kelana-desktop.webp?v=2",
       demoMobilePoster: "/videos/posters/kelana-mobile.webp",
       featuredBadge: {
         id: "Full-Stack Produksi",
