@@ -283,6 +283,72 @@ export const portfolioData = {
 
   projects: [
     {
+      id: "kelana",
+      title: "Kelana",
+      category: "web",
+      group: "service-platform",
+      projectType: {
+        id: "Platform Open Trip & Booking",
+        en: "Open Trip & Booking Platform",
+      },
+      typeKeywords: [
+        "portal",
+        "layanan",
+        "service",
+        "platform",
+        "open trip",
+        "wisata",
+        "travel",
+        "booking",
+        "transaksi",
+        "midtrans",
+        "e-tiket",
+      ],
+      demoDevices: "monitor-and-phone",
+      url: "https://github.com/adivavav/Kelana",
+      demoPoster: "/images/projects/kelana.jpg",
+      demoMobilePoster: "/images/projects/kelana.jpg",
+      demoTagline: {
+        id: "Open trip lintas pulau, kunci kursi atomik, DP 30% & Midtrans Snap",
+        en: "Multi-island open trips, atomic seat locks, 30% DP & Midtrans Snap",
+      },
+      demoCallouts: [
+        {
+          id: "6 destinasi Indonesia, hold kuota 30 menit, DP 30% & e-tiket barcode",
+          en: "6 Indonesian destinations, 30-min seat hold, 30% DP & barcode e-ticket",
+        },
+        {
+          id: "Dashboard admin lengkap: manifest CSV, promo, audit log & webhook SHA-512",
+          en: "Full admin suite: CSV manifest export, promos, audit log & SHA-512 webhooks",
+        },
+      ],
+      image: {
+        src: "/images/projects/kelana.jpg",
+        width: 1280,
+        height: 720,
+        alt: {
+          id: "Poster platform open trip lintas pulau Indonesia Kelana",
+          en: "Showcase poster of Kelana multi-island Indonesian open trip platform",
+        },
+      },
+      description: {
+        id: "Platform pemesanan open trip lintas pulau Indonesia dengan penguncian kursi atomik anti-oversell, opsi bayar penuh atau DP 30%, e-tiket barcode, dan dashboard admin lengkap.",
+        en: "An Indonesian multi-island open trip booking platform with atomic anti-oversell seat locks, full or 30% DP payments via Midtrans Snap, barcode e-tickets, and a full admin dashboard.",
+      },
+      details: {
+        id: "Mencakup 6 destinasi Indonesia (Labuan Bajo, Raja Ampat, Gunung Bromo, Danau Toba, Nusa Penida, Yogyakarta), hold kuota 30 menit dengan countdown, kode promo, ekspor CSV manifest, audit log, verifikasi webhook SHA-512, cron cleanup, dan pengujian otomatis Vitest.",
+        en: "Covers 6 Indonesian destinations (Labuan Bajo, Raja Ampat, Mount Bromo, Lake Toba, Nusa Penida, Yogyakarta), 30-minute countdown holds, promo codes, CSV manifest export, audit logs, SHA-512 webhook verification, cron cleanup, and automated Vitest tests.",
+      },
+      technologies: [
+        "Next.js",
+        "TypeScript",
+        "Prisma",
+        "PostgreSQL",
+        "Midtrans",
+        "Vercel Blob",
+      ],
+    },
+    {
       id: "cafe-kuva",
       title: "Cafe Kuva",
       category: "web",

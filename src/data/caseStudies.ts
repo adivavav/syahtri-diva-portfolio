@@ -12,6 +12,65 @@ export interface ProjectCaseStudy {
 }
 
 export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
+  kelana: {
+    role: {
+      id: "Full-Stack Developer & System Architect",
+      en: "Full-Stack Developer & System Architect",
+    },
+    platform: {
+      id: "Web Responsif (Publik, E-Tiket & Panel Admin)",
+      en: "Responsive Web (Public, E-Ticket & Admin Panel)",
+    },
+    scope: {
+      id: "Katalog Open Trip, Booking Atomik, Pembayaran DP/Lunas & Admin",
+      en: "Open Trip Catalog, Atomic Booking, DP/Full Payment & Admin",
+    },
+    problem: {
+      id: "Operator open trip yang masih menerima pendaftaran manual via chat sering menghadapi oversell kursi saat peserta memesan bersamaan, pelacakan pelunasan DP yang rawan tercecer, serta rekap manifest peserta yang lambat sebelum keberangkatan.",
+      en: "Open trip operators relying on manual chat bookings often face seat overselling during concurrent orders, error-prone deposit tracking, and slow passenger manifest compilation before departure.",
+    },
+    solution: {
+      id: "Kelana menggabungkan katalog destinasi Indonesia, mekanisme kunci kursi atomik dengan hold 30 menit, pembayaran Midtrans Snap 2 tahap (DP 30% dan pelunasan), e-tiket siap cetak ber-barcode, serta dashboard admin operasional.",
+      en: "Kelana combines an Indonesian destination catalog, atomic seat locking with 30-minute holds, 2-stage Midtrans Snap payments (30% deposit and balance settlement), printable barcode e-tickets, and an operational admin dashboard.",
+    },
+    keyFlows: [
+      {
+        id: "Pengunjung menjelajah 6 destinasi Indonesia di /destinasi dengan filter wilayah, durasi, harga, galeri Lightbox, dan FAQ per trip.",
+        en: "Travelers explore 6 Indonesian destinations on /destinasi with region, duration, and price filters, Lightbox gallery, and per-trip FAQs.",
+      },
+      {
+        id: "Saat booking, sistem mengunci kuota secara atomik (anti-oversell) selama 30 menit, mendukung kode promo serta opsi Bayar Penuh atau DP 30% (DP_PAID) dengan tombol pelunasan sisa.",
+        en: "During checkout, the system atomically locks seats for 30 minutes to prevent overselling, supporting promo codes and Full or 30% DP payments with balance settlement.",
+      },
+      {
+        id: "Peserta mengakses /booking/[token] yang membatasi data sensitif, lalu mencetak/unduh PDF e-tiket ber-barcode setelah status PAID.",
+        en: "Travelers open privacy-guarded /booking/[token] links and print or download PDF e-tickets with barcodes once status reaches PAID.",
+      },
+      {
+        id: "Admin mengelola booking dan pelunasan DP, jadwal keberangkatan, ekspor CSV manifest, destinasi, rute, promo, upload foto (@vercel/blob), dan audit log.",
+        en: "Admins manage bookings and DP settlements, departure schedules, CSV manifest exports, destinations, routes, promos, photo uploads (@vercel/blob), and audit logs.",
+      },
+    ],
+    architecture: {
+      id: "Dibangun dengan Next.js 16 (App Router, Turbopack), TypeScript, Tailwind CSS v4, Prisma + PostgreSQL, GSAP + Lenis, Midtrans Snap (verifikasi webhook SHA-512), Vercel Blob, Cron /api/cron/cleanup, rate limiting berbasis DB, CSP/HSTS/CSRF, dan unit test Vitest.",
+      en: "Built with Next.js 16 (App Router, Turbopack), TypeScript, Tailwind CSS v4, Prisma + PostgreSQL, GSAP + Lenis, Midtrans Snap (SHA-512 webhook verification), Vercel Blob, Cron /api/cron/cleanup, DB-backed rate limiting, CSP/HSTS/CSRF, and Vitest automated tests.",
+    },
+    highlights: [
+      {
+        id: "Kunci kursi atomik + hold 30 menit otomatis dibersihkan via Vercel Cron",
+        en: "Atomic seat locking with 30-minute hold automatically cleaned via Vercel Cron",
+      },
+      {
+        id: "Pembayaran 2 tahap (DP 30% & pelunasan) dengan verifikasi SHA-512 webhook Midtrans",
+        en: "Two-stage payment (30% DP & balance) with SHA-512 Midtrans webhook verification",
+      },
+      {
+        id: "Pengujian otomatis Vitest, audit log admin, dan ekspor CSV manifest keberangkatan",
+        en: "Automated Vitest test suite, admin audit logs, and departure CSV manifest export",
+      },
+    ],
+  },
+
   "cafe-kuva": {
     role: {
       id: "Full-Stack Developer & UI Designer",

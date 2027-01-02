@@ -116,10 +116,10 @@ export default function ProjectsSection({
   }, []);
 
   const mobileReelProjects = [
+    projects.find((p) => p.id === "kelana"),
     projects.find((p) => p.id === "cafe-kuva"),
     projects.find((p) => p.id === "kavia-graduation"),
     projects.find((p) => p.id === "karya"),
-    projects.find((p) => p.id === "event-ticket"),
     projects.find((p) => p.id === "grocerly"),
   ].filter((p): p is ProjectItem => Boolean(p));
 
