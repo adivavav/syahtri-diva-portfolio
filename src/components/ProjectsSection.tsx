@@ -115,12 +115,13 @@ export default function ProjectsSection({
     return () => mq.removeEventListener("change", update);
   }, []);
 
+  // Curated Top 5 strongest live projects for mobile 1-scroll showcase (all with live demos & repo posters)
   const mobileReelProjects = [
     projects.find((p) => p.id === "kelana"),
     projects.find((p) => p.id === "cafe-kuva"),
     projects.find((p) => p.id === "kavia-graduation"),
     projects.find((p) => p.id === "karya"),
-    projects.find((p) => p.id === "grocerly"),
+    projects.find((p) => p.id === "roselle-lip-lab"),
   ].filter((p): p is ProjectItem => Boolean(p));
 
   useEffect(() => {

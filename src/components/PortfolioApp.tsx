@@ -593,12 +593,9 @@ export default function PortfolioApp({ data, caseStudies }: PortfolioAppProps) {
               </div>
 
               {/* Identity + compact square IPK card paired cleanly beside lanyard */}
-              <div className="flex flex-col items-start gap-2.5 pt-2">
+              <div className="flex flex-col items-start gap-2.5 pt-3">
                 <div>
-                  <span className="inline-flex items-center rounded-full bg-[#D0D9F5]/85 px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-[#364C84]">
-                    {en ? "Open for Intern / Junior" : "Terbuka: Magang / Junior"}
-                  </span>
-                  <h1 className="mt-1.5 text-[26px] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#333333] sm:text-3xl">
+                  <h1 className="text-[25px] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#333333] sm:text-3xl">
                     Syahtri Diva
                   </h1>
                   <p className="mt-1 text-xs font-semibold text-[#364C84] sm:text-sm">
@@ -658,12 +655,19 @@ export default function PortfolioApp({ data, caseStudies }: PortfolioAppProps) {
               </div>
             </div>
 
-            {/* Unified About Diva card + proof highlights + direct CTAs + 5 competency tiles */}
+            {/* Unified About Diva card + full-width availability badge + proof highlights + direct CTAs */}
             <article className="glass-card relative mt-3 rounded-[20px] p-4 pt-5">
               <Bell3D en={en} />
-              <h2 className="pl-6 text-sm font-bold tracking-[-0.02em] text-[#333333]">
-                {en ? "About Diva" : "Tentang Diva"}
-              </h2>
+              <div className="flex flex-wrap items-center justify-between gap-2 pl-6">
+                <h2 className="text-sm font-bold tracking-[-0.02em] text-[#333333]">
+                  {en ? "About Diva" : "Tentang Diva"}
+                </h2>
+                <span className="inline-flex items-center rounded-full bg-[#D0D9F5]/90 px-2.5 py-0.5 text-[10.5px] font-bold text-[#364C84]">
+                  {en
+                    ? "Open for Intern & Junior Roles"
+                    : "Terbuka untuk Magang & Junior"}
+                </span>
+              </div>
               <p className="mt-2 text-[12.5px] leading-relaxed text-[#333333]">
                 {data.profile.bio[lang]}
               </p>
