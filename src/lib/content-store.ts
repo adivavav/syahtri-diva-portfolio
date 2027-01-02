@@ -34,11 +34,15 @@ function getTursoConfig(): { url: string; token: string } | null {
   return { url: `${httpsUrl}/v2/pipeline`, token };
 }
 
-async function tursoExecute(sql: string, args: TursoArg[] = []) {
+async function tursoExecute(
+  sql: string,
+  args: TursoArg[] = [],
+  options?: { fresh?: boolean }
+) {
   const cfg = getTursoConfig();
   if (!cfg) throw new Error("Turso not configured");
 
-  const response = await fetch(cfg.url, {
+  const fetchOptions: RequestInit & { next?: { revalidate?: number } } = {
     method: "POST",
     headers: {
       Authorization: `Bearer ${cfg.token}`,
@@ -50,9 +54,16 @@ async function tursoExecute(sql: string, args: TursoArg[] = []) {
         { type: "close" },
       ],
     }),
-    cache: "no-store",
     signal: AbortSignal.timeout(2500),
-  });
+  };
+
+  if (options?.fresh) {
+    fetchOptions.cache = "no-store";
+  } else {
+    fetchOptions.next = { revalidate: 3600 };
+  }
+
+  const response = await fetch(cfg.url, fetchOptions);
 
   if (!response.ok) {
     throw new Error(`Turso HTTP ${response.status}`);
@@ -90,14 +101,19 @@ async function tursoExecute(sql: string, args: TursoArg[] = []) {
 let tursoReady = false;
 async function ensureTursoSchema() {
   if (tursoReady) return;
-  await tursoExecute(`
+  await tursoExecute(
+    `
     CREATE TABLE IF NOT EXISTS portfolio_state (
       key TEXT PRIMARY KEY,
       value TEXT NOT NULL,
       updated_at TEXT NOT NULL
     )
-  `);
-  await tursoExecute(`
+  `,
+    [],
+    { fresh: true }
+  );
+  await tursoExecute(
+    `
     CREATE TABLE IF NOT EXISTS media_assets (
       id TEXT PRIMARY KEY,
       mime_type TEXT NOT NULL,
@@ -105,7 +121,10 @@ async function ensureTursoSchema() {
       byte_size INTEGER NOT NULL,
       created_at TEXT NOT NULL
     )
-  `);
+  `,
+    [],
+    { fresh: true }
+  );
   tursoReady = true;
 }
 
@@ -159,12 +178,16 @@ function hydratePortfolio(raw: PortfolioStateData): PortfolioStateData {
   };
 }
 
-export async function readPortfolioBundle(): Promise<StoredPortfolioBundle> {
+export async function readPortfolioBundle(options?: {
+  fresh?: boolean;
+}): Promise<StoredPortfolioBundle> {
   const turso = getTursoConfig();
   if (turso) {
     try {
       const rows = await tursoExecute(
-        "SELECT key, value, updated_at FROM portfolio_state WHERE key IN ('portfolio', 'caseStudies')"
+        "SELECT key, value, updated_at FROM portfolio_state WHERE key IN ('portfolio', 'caseStudies')",
+        [],
+        { fresh: options?.fresh }
       );
       const map = new Map(rows.map((r) => [r.key, r]));
       const pRow = map.get("portfolio");
@@ -238,7 +261,8 @@ export async function writePortfolioBundle(
         { type: "text", value: "portfolio" },
         { type: "text", value: portfolioJson },
         { type: "text", value: now },
-      ]
+      ],
+      { fresh: true }
     );
     await tursoExecute(
       "INSERT INTO portfolio_state (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at",
@@ -246,7 +270,8 @@ export async function writePortfolioBundle(
         { type: "text", value: "caseStudies" },
         { type: "text", value: caseStudiesJson },
         { type: "text", value: now },
-      ]
+      ],
+      { fresh: true }
     );
     return { updatedAt: now, storageMode: "turso" };
   }
@@ -284,7 +309,8 @@ export async function saveMediaAsset(
         { type: "text", value: base64 },
         { type: "integer", value: String(buffer.length) },
         { type: "text", value: now },
-      ]
+      ],
+      { fresh: true }
     );
     return { id, url: `/api/media/${id}`, byteSize: buffer.length };
   }

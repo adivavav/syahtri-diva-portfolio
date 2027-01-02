@@ -80,7 +80,7 @@ export async function GET() {
     return NextResponse.json({ error: "Tidak terautentikasi." }, { status: 401 });
   }
 
-  const bundle = await readPortfolioBundle();
+  const bundle = await readPortfolioBundle({ fresh: true });
   return NextResponse.json(bundle, {
     headers: { "Cache-Control": "no-store, private" },
   });
