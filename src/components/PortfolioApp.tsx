@@ -662,10 +662,10 @@ export default function PortfolioApp({ data, caseStudies }: PortfolioAppProps) {
                 <h2 className="text-sm font-bold tracking-[-0.02em] text-[#333333]">
                   {en ? "About Diva" : "Tentang Diva"}
                 </h2>
-                <span className="inline-flex items-center rounded-full bg-[#D0D9F5]/90 px-2.5 py-0.5 text-[10.5px] font-bold text-[#364C84]">
+                <span className="inline-flex items-center rounded-full bg-[#D0D9F5]/90 px-2.5 py-0.5 text-[10px] font-bold text-[#364C84]">
                   {en
-                    ? "Open for Intern & Junior Roles"
-                    : "Terbuka untuk Magang & Junior"}
+                    ? "Open for Intern & Junior Dev"
+                    : "Siap Magang & Junior Web Dev"}
                 </span>
               </div>
               <p className="mt-2 text-[12.5px] leading-relaxed text-[#333333]">
@@ -793,7 +793,7 @@ export default function PortfolioApp({ data, caseStudies }: PortfolioAppProps) {
             <div className="order-2 flex flex-col items-start gap-3 sm:gap-5 lg:order-3 lg:pointer-events-none lg:pt-8">
               <div className="lg:pointer-events-auto">
                 <span className="mb-2.5 inline-flex items-center rounded-full bg-[#D0D9F5]/85 px-3 py-1 text-[11px] font-bold tracking-wide text-[#364C84]">
-                  {en ? "Open for Intern / Junior Role" : "Terbuka: Magang / Junior"}
+                  {en ? "Open for Intern & Junior Dev" : "Siap Magang & Junior Web Dev"}
                 </span>
                 <h1
                   id="hero-name"
